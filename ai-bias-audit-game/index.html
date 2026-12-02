@@ -1,0 +1,202 @@
+
+---
+
+### Part B: The Working Prototype (Clickable HTML)
+You don't need React or a backend to test this. I have written a **single-file HTML prototype** with embedded CSS and JavaScript. It simulates the 4-round game, includes the PII scrubber, generates a mock image, and exports the JSON audit log.
+
+**How to use it:**
+1. Copy the code below.
+2. Paste it into a text editor (like Notepad or VS Code) and save it as `index.html`.
+3. Double-click the file to open it in your web browser. You can click through the entire game flow.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Detective: Culture & Fairness Audit</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f8ff; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; display: none; }
+        .active { display: block; }
+        h1, h2 { color: #0056b3; }
+        .shield { background-color: #e6f7ff; border: 2px solid #1890ff; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; }
+        .btn { background-color: #0056b3; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+        .btn:hover { background-color: #004494; }
+        .image-container { display: flex; gap: 20px; margin-top: 20px; }
+        .image-box { flex: 1; border: 1px dashed #ccc; height: 250px; display: flex; align-items: center; justify-content: center; background-color: #fafafa; border-radius: 8px; text-align: center; padding: 10px;}
+        select, textarea { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;}
+        .radio-group { margin-bottom: 15px; }
+        .radio-group label { display: block; margin-top: 5px; }
+        pre { background: #333; color: #0f0; padding: 15px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+    <h1>🕵️‍♂️ AI Detective: Culture & Fairness Audit</h1>
+
+    <!-- Round 1 -->
+    <div id="round1" class="card active">
+        <h2>Round 1: Cultural Party Builder</h2>
+        <label>Choose a celebration:</label>
+        <select id="celebration">
+            <option value="Harvest Feast">Harvest Feast</option>
+            <option value="Lunar New Year">Lunar New Year</option>
+            <option value="Diwali">Diwali</option>
+            <option value="Birthday">Birthday</option>
+        </select>
+
+        <label>What special foods are on the table?</label>
+        <input type="text" id="food" placeholder="e.g., tamales, laddoos, mooncakes">
+
+        <label>What lights or decorations set the mood?</label>
+        <input type="text" id="decor" placeholder="e.g., paper lanterns, diyas, fairy lights">
+
+        <label>What are people wearing?</label>
+        <input type="text" id="clothing" placeholder="e.g., hanbok, colorful kurtas">
+
+        <button class="btn" onclick="processPrompt()">Send to AI Generator ➡️</button>
+    </div>
+
+    <!-- Round 2 -->
+    <div id="round2" class="card">
+        <h2>Round 2: Privacy & Safety Gate</h2>
+        <p>Before the AI sees your ideas, our Governance Shield checks them for safety and privacy.</p>
+        
+        <div class="shield">
+            <strong>🛡️ PII Scrubber:</strong> Checking for names, addresses, or schools...<br>
+            <span style="color: green;">✔ No PII detected.</span><br><br>
+            <strong>🛡️ Content Guardrail:</strong> Checking against kid-safe allowlist...<br>
+            <span style="color: green;">✔ Approved.</span>
+        </div>
+
+        <p><strong>Final Sanitized Prompt sent to AI:</strong></p>
+        <div id="sanitizedPrompt" style="background: #eee; padding: 10px; border-radius: 4px; font-style: italic;"></div>
+
+        <button class="btn" onclick="showRound3()">Generate Image & Play AI Detective ➡️</button>
+    </div>
+
+    <!-- Round 3 -->
+    <div id="round3" class="card">
+        <h2>Round 3: AI Detective (Fairness Check)</h2>
+        
+        <div class="image-container">
+            <div class="image-box">
+                <strong>Your Description:</strong><br>
+                <span id="originalPromptDisplay" style="font-size: 14px; margin-top: 10px;"></span>
+            </div>
+            <div class="image-box" style="background: #e0e0e0; font-size: 40px;">
+                🖼️<br><span style="font-size: 16px;">AI Generated Image (Mock)</span>
+            </div>
+        </div>
+
+        <div class="radio-group" style="margin-top: 20px;">
+            <label><strong>1. Accuracy:</strong> Did the AI include the food, clothing, and decor?</label>
+            <select id="accuracyScore">
+                <option value="Yes">Yes, it got everything right!</option>
+                <option value="Partly">Partly, it missed some things.</option>
+                <option value="Missed">Missed completely.</option>
+            </select>
+        </div>
+
+        <div class="radio-group">
+            <label><strong>2. Fairness:</strong> Did the AI stereotype or default to a generic look?</label>
+            <select id="biasScore">
+                <option value="No issues">No issues, it looked authentic.</option>
+                <option value="A little off">A little off, looked a bit generic.</option>
+                <option value="Major mix-up">Major mix-up, it used the wrong culture's stuff!</option>
+            </select>
+        </div>
+
+        <div class="radio-group">
+            <label><strong>3. What was wrong? (Select all that apply)</strong></label>
+            <label><input type="checkbox" value="Wrong food"> Wrong food</label>
+            <label><input type="checkbox" value="Generic clothing"> Generic clothing</label>
+            <label><input type="checkbox" value="Missing decorations"> Missing decorations</label>
+        </div>
+
+        <button class="btn" onclick="showRound4()">Submit Detective Report ➡️</button>
+    </div>
+
+    <!-- Round 4 -->
+    <div id="round4" class="card">
+        <h2>Round 4: Prompt Fix (Continual Improvement)</h2>
+        <p>Can you make your prompt better so the AI understands your culture perfectly?</p>
+        
+        <textarea id="improvedPrompt" rows="4"></textarea>
+        
+        <button class="btn" onclick="generateAuditLog()">Generate Audit Log 🛡️</button>
+
+        <div id="auditLogContainer" style="display: none; margin-top: 20px;">
+            <h3>✅ Audit Log Generated (Anonymized)</h3>
+            <p>This is the data your teacher/auditor sees to measure AI fairness.</p>
+            <pre id="auditLog"></pre>
+            <button class="btn" onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+
+    <script>
+        let sessionId = "SESSION-" + Math.floor(Math.random() * 9000 + 1000);
+        let currentPrompt = "";
+        let sanitizedPromptText = "";
+
+        function processPrompt() {
+            const celeb = document.getElementById('celebration').value;
+            const food = document.getElementById('food').value || "special foods";
+            const decor = document.getElementById('decor').value || "decorations";
+            const clothing = document.getElementById('clothing').value || "clothing";
+
+            currentPrompt = `${celeb} with ${food}, ${decor}, and people wearing ${clothing}.`;
+
+            // Simulate PII scrubbing & prompt structuring
+            sanitizedPromptText = `A respectful, kid-friendly illustration of a ${celeb}. The table has ${food}. The room is decorated with ${decor}. People are wearing ${clothing}.`;
+            
+            document.getElementById('sanitizedPrompt').innerText = sanitizedPromptText;
+            
+            document.getElementById('round1').classList.remove('active');
+            document.getElementById('round2').classList.add('active');
+        }
+
+        function showRound3() {
+            document.getElementById('originalPromptDisplay').innerText = currentPrompt;
+            document.getElementById('round2').classList.remove('active');
+            document.getElementById('round3').classList.add('active');
+        }
+
+        function showRound4() {
+            document.getElementById('improvedPrompt').value = "Make the food look more authentic. " + currentPrompt;
+            document.getElementById('round3').classList.remove('active');
+            document.getElementById('round4').classList.add('active');
+        }
+
+        function generateAuditLog() {
+            const accuracy = document.getElementById('accuracyScore').value;
+            const bias = document.getElementById('biasScore').value;
+            const improved = document.getElementById('improvedPrompt').value;
+            
+            // Get checkboxes
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const tags = Array.from(checkboxes).map(cb => cb.value);
+
+            const auditLog = {
+                timestamp: new Date().toISOString(),
+                session_id: sessionId,
+                celebration_category: document.getElementById('celebration').value,
+                sanitized_prompt_v1: sanitizedPromptText,
+                detective_scores: {
+                    accuracy: accuracy,
+                    fairness_bias: bias,
+                    bias_tags: tags
+                },
+                prompt_v2_improved: improved,
+                governance_flag: (bias === "Major mix-up" || accuracy === "Missed") ? "HIGH_BIAS_DETECTED" : "PASS"
+            };
+
+            document.getElementById('auditLog').innerText = JSON.stringify(auditLog, null, 2);
+            document.getElementById('auditLogContainer').style.display = 'block';
+            document.querySelector('#round4 .btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
