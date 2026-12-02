@@ -1,22 +1,28 @@
 # GRC & AI Governance Portfolio
+**Author:** Kanchan Hirlekar
+**Certifications:** ISO/IEC 27001 Lead Implementer, ISO/IEC 42001 Lead Implementer & Auditor, CompTIA Security+
 
-Practical governance, risk, compliance, and internal audit artifacts covering **ISO/IEC 42001 (AIMS)**, **ISO/IEC 27001 (ISMS)**, and **Identity & Access Governance**.
+## Overview
+This repository contains redacted, sample governance artifacts demonstrating practical experience in Information Security Management Systems (ISMS) and Artificial Intelligence Management Systems (AIMS). The focus areas include IAM, Shadow AI detection, Supply Chain Risk, and banking security.
 
 ## Repository Structure
 
-### 1. [ISO/IEC 42001 Internal Audit](./iso-42001-audit)
-- [`audit-plan.md`](./iso-42001-audit/audit-plan.md) — Audit scope, objectives, criteria, and testing methods (document review, record sampling, interview, observation, re-performance)
-- [`findings-and-actions.md`](./iso-42001-audit/findings-and-actions.md) — Audit evidence evaluation, finding gradings (Conformity, OFI, Minor/Major NC), root cause analysis, and corrective actions
-- [`board-summary.md`](./iso-42001-audit/board-summary.md) — Executive summary of major findings, named owners, and remediation target dates
+### 1. `iam-governance/`
+Focuses on Identity and Access Management (Annex A 5.15, 8.2) with a specific lens on banking payment systems and Non-Human Identities (AI Agents).
+*   `access-control-policy.md`: Audit plan for IAM and Shadow AI.
+*   `audit-evidence-checklist.md`: Checklist used to gather evidence for IAM controls.
 
-### 2. [ISO/IEC 27001 ISMS Implementation & Audit](./iso-27001-isms)
-- [`audit-plan.md`](./iso-27001-isms/audit-plan.md) — ISMS audit planning, control testing, and evidence verification workflows
-- [`risk-treatment-and-soa.md`](./iso-27001-isms/risk-treatment-and-soa.md) — Risk assessment scenarios, risk treatment mappings, and Statement of Applicability (SoA) control justifications
-- [`corrective-action-plan.md`](./iso-27001-isms/corrective-action-plan.md) — Clause 10.2 containment, root cause analysis, systemic process remediation, and effectiveness verification
+### 2. `iso-27001-isms/`
+Artifacts demonstrating ISMS implementation and auditing capabilities.
+*   `audit-plan.md`: 3-day internal audit schedule covering IT, HR, and Supply Chain.
+*   `risk-treatment-and-soa.md`: Sample Statement of Applicability mapping risks to Annex A controls.
+*   `corrective-action-plan.md`: Template for tracking nonconformities (Clause 10.2) to closure.
 
-### 3. [Identity & Access Governance (IAM)](./iam-governance)
-- [`access-control-policy.md`](./iam-governance/access-control-policy.md) — Least-privilege governance, role separation, onboarding/offboarding controls, and periodic access review standards
-- [`audit-evidence-checklist.md`](./iam-governance/audit-evidence-checklist.md) — Access review evidence requirements, verification steps, and exception tracking
+### 3. `iso-42001-audit/`
+Artifacts demonstrating AI Governance and auditing (AIMS) aligned with NIST AI RMF and ISO 42001.
+*   `audit-plan.md`: Audit schedule for AI systems, data provenance, and agentic workflows.
+*   `findings-and-actions.md`: AI-specific findings (e.g., Prompt Injection, Shadow AI).
+*   `board-summary.md`: Executive reporting on AI risk and strategic recommendations.
 
 ## Disclaimer
-All documents, templates, and scenarios in this repository are original study notes and sanitized governance artifacts created for independent professional practice. No proprietary, confidential, or copyrighted course materials are included.
+All data in this repository is fictionalized and created for portfolio purposes. No client, employer, or confidential institutional data is included.
