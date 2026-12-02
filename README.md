@@ -1,9 +1,13 @@
 # GRC & AI Governance Portfolio
-**Author:** Kanchan Hirlekar
+
+**Author:** Kanchan Hirlekar  
 **Certifications:** ISO/IEC 27001 Lead Implementer, ISO/IEC 42001 Lead Implementer & Auditor, CompTIA Security+
 
 ## Overview
 This repository contains redacted, sample governance artifacts demonstrating practical experience in Information Security Management Systems (ISMS) and Artificial Intelligence Management Systems (AIMS). The focus areas include IAM, Shadow AI detection, Supply Chain Risk, and banking security.
+
+## 🚀 Live Project Demos
+*   **[AI Detective: Culture & Fairness Audit Game](https://kan-1111.github.io/grc-ai-governance-portfolio/ai-bias-audit-game/index.html)** - A live, interactive prototype demonstrating ISO 42001 operational controls, PII scrubbing, and fairness metrics.
 
 ## Repository Structure
 
@@ -26,6 +30,3 @@ Artifacts demonstrating AI Governance and auditing (AIMS) aligned with NIST AI R
 
 ## Disclaimer
 All data in this repository is fictionalized and created for portfolio purposes. No client, employer, or confidential institutional data is included.
-
-## 🚀 Live Project Demos
-* **[AI Detective: Culture & Fairness Audit Game](https://kan-1111.github.io/grc-ai-governance-portfolio/ai-bias-audit-game/index.html)** - A live, interactive prototype demonstrating ISO 42001 operational controls, PII scrubbing, and fairness metrics.
