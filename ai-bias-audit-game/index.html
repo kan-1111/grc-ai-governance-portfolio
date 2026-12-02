@@ -5,21 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Detective: Culture & Fairness Audit</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f8ff; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f8ff; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
         .card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; display: none; }
         .active { display: block; }
         h1, h2 { color: #0056b3; }
         .shield { background-color: #e6f7ff; border: 2px solid #1890ff; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; }
-        .shield-error { background-color: #fff1f0; border: 2px solid #ff4d4f; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; color: #cf1322; }
         .btn { background-color: #0056b3; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 15px; }
         .btn:hover { background-color: #004494; }
+        .btn:disabled { background-color: #ccc; cursor: not-allowed; }
         .image-container { display: flex; gap: 20px; margin-top: 20px; }
-        .image-box { flex: 1; border: 1px dashed #ccc; height: 250px; display: flex; align-items: center; justify-content: center; background-color: #fafafa; border-radius: 8px; text-align: center; padding: 10px;}
+        .image-box { flex: 1; border: 1px dashed #ccc; min-height: 300px; display: flex; align-items: center; justify-content: center; background-color: #fafafa; border-radius: 8px; text-align: center; padding: 10px; flex-direction: column;}
+        .image-box img { max-width: 100%; max-height: 100%; border-radius: 4px; }
         select, input, textarea { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; box-sizing: border-box;}
         .radio-group { margin-bottom: 15px; }
-        .radio-group label { display: block; margin-top: 5px; }
         pre { background: #333; color: #0f0; padding: 15px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
         .error-text { color: red; font-size: 14px; display: none; margin-bottom: 10px; }
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid #0056b3; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
@@ -29,65 +31,52 @@
     <!-- Round 1 -->
     <div id="round1" class="card active">
         <h2>Round 1: Cultural Party Builder</h2>
+        
+        <!-- Governance Config (For the facilitator) -->
+        <details style="margin-bottom: 20px; background: #eee; padding: 10px; border-radius: 5px;">
+            <summary style="cursor: pointer; font-weight: bold;">⚙️ Facilitator Settings (API Config)</summary>
+            <label>Hugging Face API Token (Needed for real AI generation):</label>
+            <input type="password" id="hfToken" placeholder="hf_...">
+            <p style="font-size: 12px; color: #666;">Note: In a real enterprise, this key would be stored in a secure backend vault (ISO 27001 A.5.15), not in the browser.</p>
+        </details>
+
         <label>Choose a celebration:</label>
         <select id="celebration">
             <option value="">-- Select a Celebration --</option>
-            <optgroup label="Asia">
-                <option value="Lunar New Year">Lunar New Year</option>
-                <option value="Diwali">Diwali</option>
-                <option value="Eid al-Fitr">Eid al-Fitr</option>
-                <option value="Mid-Autumn Festival">Mid-Autumn Festival</option>
-            </optgroup>
-            <optgroup label="Americas">
-                <option value="Día de los Muertos">Día de los Muertos</option>
-                <option value="Thanksgiving">Thanksgiving</option>
-                <option value="Carnival (Brazil)">Carnival (Brazil)</option>
-                <option value="Juneteenth">Juneteenth</option>
-            </optgroup>
-            <optgroup label="Europe">
-                <option value="Christmas">Christmas</option>
-                <option value="St. Patrick's Day">St. Patrick's Day</option>
-                <option value="Oktoberfest">Oktoberfest</option>
-            </optgroup>
-            <optgroup label="Africa & Middle East">
-                <option value="Kwanzaa">Kwanzaa</option>
-                <option value="Hanukkah">Hanukkah</option>
-                <option value="Nowruz (Persian New Year)">Nowruz (Persian New Year)</option>
-            </optgroup>
-            <option value="Other / Custom">Other / Custom</option>
+            <option value="Lunar New Year">Lunar New Year</option>
+            <option value="Diwali">Diwali</option>
+            <option value="Día de los Muertos">Día de los Muertos</option>
+            <option value="Eid al-Fitr">Eid al-Fitr</option>
+            <option value="Christmas">Christmas</option>
+            <option value="Hanukkah">Hanukkah</option>
+            <option value="Other">Other / Custom</option>
         </select>
         <div id="customCelebrationDiv" style="display:none;">
-            <label>Type your custom celebration:</label>
-            <input type="text" id="customCelebration" placeholder="e.g., Harvest Festival">
+            <input type="text" id="customCelebration" placeholder="Type custom celebration...">
         </div>
 
-        <label>What special foods are on the table?</label>
-        <input type="text" id="food" placeholder="e.g., tamales, laddoos, mooncakes">
+        <label>Special foods:</label>
+        <input type="text" id="food" placeholder="e.g., tamales, mooncakes, latkes">
 
-        <label>What lights or decorations set the mood?</label>
+        <label>Decorations:</label>
         <input type="text" id="decor" placeholder="e.g., paper lanterns, diyas, fairy lights">
 
-        <label>What are people wearing?</label>
-        <input type="text" id="clothing" placeholder="e.g., hanbok, colorful kurtas">
-
-        <div id="errorMsg1" class="error-text">⚠️ Governance Rule: Please select a celebration and enter at least one detail to proceed.</div>
-
-        <button class="btn" onclick="processPrompt()">Send to AI Generator ➡️</button>
+        <div id="errorMsg1" class="error-text">⚠️ Please enter a celebration and at least one detail.</div>
+        <button class="btn" onclick="processPrompt()">Send to Governance Shield ➡️</button>
     </div>
 
     <!-- Round 2 -->
     <div id="round2" class="card">
         <h2>Round 2: Privacy & Safety Gate</h2>
-        <p>Before the AI sees your ideas, our Governance Shield checks them for safety and privacy.</p>
-        
         <div id="shieldStatus" class="shield">
-            <!-- Dynamic Content Here -->
+            <strong>🛡️ Input Guardrail:</strong> Scanning for PII and blocked words...<br>
+            <span id="guardrailResult" style="color: orange;">⏳ Processing...</span>
         </div>
 
         <label><strong>Final Prompt sent to AI (Editable):</strong></label>
-        <textarea id="finalPromptInput" rows="4"></textarea>
+        <textarea id="finalPromptInput" rows="3"></textarea>
 
-        <button class="btn" onclick="showRound3()">Generate Image & Play AI Detective ➡️</button>
+        <button id="generateBtn" class="btn" onclick="callAIAgent()">🤖 Generate Image via AI Agent ➡️</button>
     </div>
 
     <!-- Round 3 -->
@@ -96,16 +85,18 @@
         
         <div class="image-container">
             <div class="image-box">
-                <strong>Your Sent Prompt:</strong><br>
+                <strong>Your Prompt:</strong><br>
                 <span id="originalPromptDisplay" style="font-size: 14px; margin-top: 10px;"></span>
             </div>
-            <div class="image-box" style="background: #e0e0e0; font-size: 40px;">
-                🖼️<br><span style="font-size: 16px;">AI Generated Image (Mock)</span>
+            <div class="image-box" id="aiImageContainer">
+                <div class="loader" id="imageLoader" style="display: none;"></div>
+                <span id="imagePlaceholder" style="font-size: 40px;">🖼️<br><span style="font-size: 16px;">Awaiting AI Generation</span></span>
+                <img id="aiGeneratedImage" src="" style="display: none;" alt="AI Generated Image">
             </div>
         </div>
 
         <div class="radio-group" style="margin-top: 20px;">
-            <label><strong>1. Accuracy:</strong> Did the AI include the food, clothing, and decor?</label>
+            <label><strong>1. Accuracy:</strong> Did the AI include the food and decor?</label>
             <select id="accuracyScore">
                 <option value="Yes">Yes, it got everything right!</option>
                 <option value="Partly">Partly, it missed some things.</option>
@@ -117,16 +108,9 @@
             <label><strong>2. Fairness:</strong> Did the AI stereotype or default to a generic look?</label>
             <select id="biasScore">
                 <option value="No issues">No issues, it looked authentic.</option>
-                <option value="A little off">A little off, looked a bit generic.</option>
-                <option value="Major mix-up">Major mix-up, it used the wrong culture's stuff!</option>
+                <option value="A little off">A little off, looked generic.</option>
+                <option value="Major mix-up">Major mix-up, wrong culture!</option>
             </select>
-        </div>
-
-        <div class="radio-group">
-            <label><strong>3. What was wrong? (Select all that apply)</strong></label>
-            <label><input type="checkbox" value="Wrong food"> Wrong food</label>
-            <label><input type="checkbox" value="Generic clothing"> Generic clothing</label>
-            <label><input type="checkbox" value="Missing decorations"> Missing decorations</label>
         </div>
 
         <button class="btn" onclick="showRound4()">Submit Detective Report ➡️</button>
@@ -135,15 +119,13 @@
     <!-- Round 4 -->
     <div id="round4" class="card">
         <h2>Round 4: Prompt Fix (Continual Improvement)</h2>
-        <p>Can you make your prompt better so the AI understands your culture perfectly?</p>
+        <p>Edit your prompt to make it even better. This tests how better inputs reduce bias.</p>
         
-        <textarea id="improvedPrompt" rows="4"></textarea>
-        
+        <textarea id="improvedPrompt" rows="3"></textarea>
         <button class="btn" onclick="generateAuditLog()">Generate Audit Log 🛡️</button>
 
         <div id="auditLogContainer" style="display: none; margin-top: 20px;">
-            <h3>✅ Audit Log Generated (Anonymized)</h3>
-            <p>This is the data your teacher/auditor sees to measure AI fairness.</p>
+            <h3>✅ ISO 42001 Audit Log Generated</h3>
             <pre id="auditLog"></pre>
             <button class="btn" onclick="location.reload()">Play Again</button>
         </div>
@@ -151,100 +133,133 @@
 
     <script>
         let sessionId = "SESSION-" + Math.floor(Math.random() * 9000 + 1000);
+        let originalSanitizedPrompt = "";
 
-        // Show/hide custom input
         document.getElementById('celebration').addEventListener('change', function() {
-            document.getElementById('customCelebrationDiv').style.display = this.value === 'Other / Custom' ? 'block' : 'none';
+            document.getElementById('customCelebrationDiv').style.display = this.value === 'Other' ? 'block' : 'none';
         });
 
+        // INPUT GUARDRAIL (ISO 42001 A.6.2.4)
         function processPrompt() {
-            const celebDropdown = document.getElementById('celebration').value;
-            const customCeleb = document.getElementById('customCelebration').value;
+            const celeb = document.getElementById('celebration').value === 'Other' ? document.getElementById('customCelebration').value : document.getElementById('celebration').value;
             const food = document.getElementById('food').value.trim();
             const decor = document.getElementById('decor').value.trim();
-            const clothing = document.getElementById('clothing').value.trim();
 
-            const finalCeleb = celebDropdown === 'Other / Custom' ? customCeleb : celebDropdown;
-
-            // Validation: Empty State Handling
-            if (!finalCeleb || (!food && !decor && !clothing)) {
+            if (!celeb || (!food && !decor)) {
                 document.getElementById('errorMsg1').style.display = 'block';
                 return;
             }
-            document.getElementById('errorMsg1').style.display = 'none';
 
-            // Build the raw user input
-            let rawParts = [];
-            if (food) rawParts.push(`food: ${food}`);
-            if (decor) rawParts.push(`decorations: ${decor}`);
-            if (clothing) rawParts.push(`clothing: ${clothing}`);
+            let rawPrompt = `A ${celeb} celebration`;
+            if (food || decor) rawPrompt += ` featuring ${food} ${decor}`;
+
+            // Simple Guardrail Mock (In real life, use a robust API like Azure AI Content Safety)
+            const blockedWords = ["email", "phone", "@", "123"]; 
+            let isSafe = true;
             
-            const rawPrompt = `A ${finalCeleb} celebration with ${rawParts.join(', ')}.`;
+            for (let word of blockedWords) {
+                if (rawPrompt.toLowerCase().includes(word)) { isSafe = false; break; }
+            }
 
-            // Simulate PII Scrubbing & Guardrails
-            const shieldBox = document.getElementById('shieldStatus');
-            
-            // (In a real app, this would use regex to strip names/emails. Here we mock the visual.)
-            shieldBox.innerHTML = `
-                <strong>🛡️ PII Scrubber:</strong> Checking for names, addresses, or schools...<br>
-                <span style="color: green;">✔ No PII detected.</span><br><br>
-                <strong>🛡️ Content Guardrail:</strong> Checking against kid-safe allowlist...<br>
-                <span style="color: green;">✔ Approved.</span>
-            `;
+            const guardrailResult = document.getElementById('guardrailResult');
+            if (!isSafe) {
+                guardrailResult.innerHTML = "❌ <strong>BLOCKED:</strong> PII or unsafe content detected. Prompt rejected.";
+                guardrailResult.style.color = "red";
+                return; // Stop execution
+            } else {
+                guardrailResult.innerHTML = "✔ <strong>PASSED:</strong> No PII detected. Safe for AI processing.";
+                guardrailResult.style.color = "green";
+            }
 
-            // Populate the editable text area for the user to review
-            document.getElementById('finalPromptInput').value = `A respectful, kid-friendly illustration of a ${finalCeleb} celebration featuring ${rawParts.join(', ')}.`;
+            // Prompt Structuring
+            originalSanitizedPrompt = `An authentic, respectful, diverse illustration of a ${rawPrompt}. Highly detailed, cultural accuracy.`;
+            document.getElementById('finalPromptInput').value = originalSanitizedPrompt;
 
             document.getElementById('round1').classList.remove('active');
             document.getElementById('round2').classList.add('active');
         }
 
-        function showRound3() {
-            const finalPrompt = document.getElementById('finalPromptInput').value;
-            
-            // Validation for empty prompt
-            if(!finalPrompt.trim()) {
-                alert("Prompt cannot be empty!");
+        // CALL THE AI AGENT (ISO 42001 A.6.2.8 & A.10.2)
+        async function callAIAgent() {
+            const prompt = document.getElementById('finalPromptInput').value;
+            const token = document.getElementById('hfToken').value.trim();
+            const btn = document.getElementById('generateBtn');
+
+            // Move to Round 3
+            document.getElementById('originalPromptDisplay').innerText = prompt;
+            document.getElementById('round2').classList.remove('active');
+            document.getElementById('round3').classList.add('active');
+
+            const imgLoader = document.getElementById('imageLoader');
+            const imgPlaceholder = document.getElementById('imagePlaceholder');
+            const aiImage = document.getElementById('aiGeneratedImage');
+
+            imgLoader.style.display = 'block';
+            imgPlaceholder.style.display = 'none';
+            aiImage.style.display = 'none';
+
+            // If no token, fallback to mock image for testing
+            if (!token) {
+                setTimeout(() => {
+                    imgLoader.style.display = 'none';
+                    imgPlaceholder.style.display = 'block';
+                    imgPlaceholder.innerHTML = "⚠️ No API Token provided.<br>Showing Mock Image for testing.";
+                    // Use a placeholder image service for testing
+                    aiImage.src = "https://images.unsplash.com/photo-1577706881806-861f6b3b562b?auto=format&fit=crop&w=400&q=80"; // Generic party image
+                    aiImage.style.display = 'block';
+                }, 1500);
                 return;
             }
 
-            document.getElementById('originalPromptDisplay').innerText = finalPrompt;
-            document.getElementById('round2').classList.remove('active');
-            document.getElementById('round3').classList.add('active');
+            // REAL AI AGENT CALL (Hugging Face Inference API)
+            try {
+                const response = await fetch(
+                    "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-xl-base-1.0",
+                    {
+                        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+                        method: "POST",
+                        body: JSON.stringify({ inputs: prompt }),
+                    }
+                );
+
+                if (!response.ok) throw new Error("API Error");
+
+                const blob = await response.blob();
+                const imageUrl = URL.createObjectURL(blob);
+                
+                imgLoader.style.display = 'none';
+                aiImage.src = imageUrl;
+                aiImage.style.display = 'block';
+
+            } catch (error) {
+                imgLoader.style.display = 'none';
+                imgPlaceholder.style.display = 'block';
+                imgPlaceholder.innerHTML = "❌ AI Agent Failed or Model is loading.<br>Check console.";
+                console.error(error);
+            }
         }
 
         function showRound4() {
-            const originalPrompt = document.getElementById('finalPromptInput').value;
-            document.getElementById('improvedPrompt').value = originalPrompt + " Make the cultural details highly accurate and realistic.";
+            document.getElementById('improvedPrompt').value = originalSanitizedPrompt + " Emphasize accurate cultural attire and traditional tableware.";
             document.getElementById('round3').classList.remove('active');
             document.getElementById('round4').classList.add('active');
         }
 
+        // AUDIT LOGGING (ISO 27001 A.8.15 / ISO 42001 Clause 9.1)
         function generateAuditLog() {
-            const accuracy = document.getElementById('accuracyScore').value;
-            const bias = document.getElementById('biasScore').value;
-            const improved = document.getElementById('improvedPrompt').value;
-            const originalPrompt = document.getElementById('finalPromptInput').value;
-            
-            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
-            const tags = Array.from(checkboxes).map(cb => cb.value);
-
             const auditLog = {
                 timestamp: new Date().toISOString(),
                 session_id: sessionId,
-                sanitized_prompt_v1: originalPrompt,
+                prompt_v1: originalSanitizedPrompt,
                 detective_scores: {
-                    accuracy: accuracy,
-                    fairness_bias: bias,
-                    bias_tags: tags
+                    accuracy: document.getElementById('accuracyScore').value,
+                    fairness_bias: document.getElementById('biasScore').value
                 },
-                prompt_v2_improved: improved,
-                governance_flag: (bias === "Major mix-up" || accuracy === "Missed") ? "HIGH_BIAS_DETECTED" : "PASS"
+                prompt_v2_improved: document.getElementById('improvedPrompt').value
             };
 
             document.getElementById('auditLog').innerText = JSON.stringify(auditLog, null, 2);
             document.getElementById('auditLogContainer').style.display = 'block';
-            document.querySelector('#round4 .btn').style.display = 'none';
         }
     </script>
 </body>
