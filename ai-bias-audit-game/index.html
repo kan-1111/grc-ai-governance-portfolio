@@ -286,7 +286,7 @@
             pollImage.onerror = () => {
                 pollLoader.style.display = 'none';
                 pollPlaceholder.style.display = 'block';
-                pollPlaceholder.innerHTML = "❌ Pollinations Failed";
+                pollPlaceholder.innerHTML = "❌ Pollinations is busy (503).";
             };
 
             // --- 2. Cloudflare Worker Call ---
@@ -299,7 +299,6 @@
             cfPlaceholder.style.display = 'none';
 
             try {
-                // YOUR ACTUAL CLOUDFLARE URL
                 const workerUrl = "https://ai-image-proxy.hirlekarkanchan003.workers.dev"; 
 
                 const response = await fetch(workerUrl, {
@@ -312,18 +311,19 @@
 
                 const blob = await response.blob();
                 
-                // FIXED: Convert the Blob to an Object URL and display it
-                cfImage.src = URL.createObjectURL(blob);
-                
-                cfImage.onload = () => {
+                // NEW FIX: Use FileReader to safely convert the blob to Base64
+                const reader = new FileReader();
+                reader.onloadend = function() {
                     cfLoader.style.display = 'none';
+                    cfImage.src = reader.result;
                     cfImage.style.display = 'block';
-                };
+                }
+                reader.readAsDataURL(blob);
 
             } catch (error) {
                 cfLoader.style.display = 'none';
                 cfPlaceholder.style.display = 'block';
-                cfPlaceholder.innerHTML = "❌ Cloudflare Failed.<br>Check console.";
+                cfPlaceholder.innerHTML = "❌ Cloudflare Failed.";
                 console.error(error);
             }
         }
