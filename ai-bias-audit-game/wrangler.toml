@@ -1,5 +1,5 @@
 name = "ai-image-proxy"
-main = "src/index.js"
+main = "ai-bias-audit-game/src/index.js"
 compatibility_date = "2024-12-01"
 
 [ai]
