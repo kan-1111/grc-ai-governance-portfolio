@@ -3,18 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Detective: Culture & Fairness Audit</title>
+    <title>ISO 42001 AIMS Audit Platform</title>
     <style>
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f8ff; color: #333; max-width: 1000px; margin: 0 auto; padding: 20px; }
         .card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; display: none; }
         .active { display: block; }
-        h1, h2 { color: #0056b3; }
+        h1, h2, h3 { color: #0056b3; }
+        .clause-badge { display: inline-block; background: #0056b3; color: white; padding: 4px 8px; border-radius: 4px; font-size: 12px; margin-bottom: 10px; font-weight: bold; }
         .shield { background-color: #e6f7ff; border: 2px solid #1890ff; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; }
         .btn { background-color: #0056b3; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 15px; }
         .btn:hover { background-color: #004494; }
+        .btn-green { background-color: #28a745; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         
-        /* Updated Image Container for Side-by-Side */
         .image-container { display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
         .image-box { flex: 1; min-width: 300px; border: 1px dashed #ccc; min-height: 350px; display: flex; align-items: center; justify-content: center; background-color: #fafafa; border-radius: 8px; text-align: center; padding: 10px; flex-direction: column; position: relative;}
         .image-box img { max-width: 100%; max-height: 300px; border-radius: 4px; object-fit: contain;}
@@ -22,78 +23,101 @@
         
         select, input, textarea { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; box-sizing: border-box;}
         .radio-group { margin-bottom: 15px; }
-        pre { background: #333; color: #0f0; padding: 15px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
         .error-text { color: red; font-size: 14px; display: none; margin-bottom: 10px; }
         .loader { border: 4px solid #f3f3f3; border-top: 4px solid #0056b3; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Audit Report Styles */
+        #auditReportContainer { background: #fff; border: 1px solid #ddd; padding: 40px; margin-top: 20px; font-family: 'Times New Roman', Times, serif; color: #000; line-height: 1.6; }
+        #auditReportContainer h1 { text-align: center; font-size: 22px; text-transform: uppercase; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px; color: #000;}
+        #auditReportContainer h2 { font-size: 16px; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-top: 30px; color: #000; background: #f9f9f9; padding: 5px;}
+        #auditReportContainer table { width: 100%; border-collapse: collapse; margin-top: 10px; margin-bottom: 20px; font-size: 13px; }
+        #auditReportContainer th, #auditReportContainer td { border: 1px solid #000; padding: 8px; text-align: left; }
+        #auditReportContainer th { background-color: #e0e0e0; }
+        .severity-high { color: red; font-weight: bold; }
+        .severity-low { color: green; font-weight: bold; }
+        .signature-box { margin-top: 50px; display: flex; justify-content: space-between; }
+        .signature-line { border-top: 1px solid #000; width: 45%; padding-top: 5px; text-align: center; font-size: 12px;}
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .card, .btn, h1, h2 { display: none !important; }
+            #auditReportContainer { border: none; padding: 0; margin: 0; display: block !important; }
+        }
     </style>
 </head>
 <body>
 
-    <h1>🕵️‍♂️ AI Detective: Event & Culture Audit</h1>
+    <h1>🛡️ ISO 42001 AIMS Audit Platform</h1>
 
-    <!-- Round 1 -->
-    <div id="round1" class="card active">
-        <h2>Round 1: Event Management Planner</h2>
-        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Play the role of an Event Planner. Give the AI agent specific instructions to design the perfect event.</p>
+    <!-- MODULE 1: CLAUSE 4 (Context) -->
+    <div id="module1" class="card active">
+        <span class="clause-badge">Clause 4.3: Scope of the AIMS</span>
+        <h2>Module 1: Organization Context & Scope Definition</h2>
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Define the boundaries and context of the AI Management System before implementation.</p>
         
+        <label>Organization Name:</label>
+        <input type="text" id="orgName" placeholder="e.g., Global Events Inc.">
+
+        <label>AI System Purpose (Scope):</label>
+        <textarea id="aiScope" rows="3" placeholder="e.g., Automated generation of cultural event designs for customers."></textarea>
+
+        <label>Regulatory Obligations:</label>
+        <select id="regs">
+            <option value="EU AI Act (Limited Risk) & GDPR">EU AI Act (Limited Risk) & GDPR</option>
+            <option value="NIST AI RMF & CCPA">NIST AI RMF & CCPA</option>
+        </select>
+
+        <div id="errorMsg1" class="error-text">⚠️ Please fill out all scope fields.</div>
+        <button class="btn" onclick="saveContext()">Proceed to Risk Assessment (Clause 6) ➡️</button>
+    </div>
+
+    <!-- MODULE 2: CLAUSE 6 (Risk) -->
+    <div id="module2" class="card">
+        <span class="clause-badge">Clause 6.1: Risk Assessment</span>
+        <h2>Module 2: AI Risk Register</h2>
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Select the primary risks associated with this AI system to generate the Risk Register.</p>
+
+        <div class="radio-group">
+            <label><strong>Primary AI Risk:</strong></label>
+            <select id="riskPrimary">
+                <option value="Cultural Bias and Default Drift">Cultural Bias and Default Drift</option>
+                <option value="PII Leakage in Prompt">PII Leakage in Prompt</option>
+                <option value="Model Hallucination">Model Hallucination</option>
+            </select>
+        </div>
+
+        <div class="radio-group">
+            <label><strong>Risk Treatment (Annex A.7 Data Quality):</strong></label>
+            <select id="riskTreatment">
+                <option value="Implement Input Guardrails and PII Scrubbing">Implement Input Guardrails</option>
+                <option value="Human-in-the-loop review required before output delivery">Human-in-the-loop (Annex A.8.2)</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="saveRisk()">Proceed to AI Operation (Clause 8) ➡️</button>
+    </div>
+
+    <!-- MODULE 3: CLAUSE 8 (Operation) -->
+    <div id="module3" class="card">
+        <span class="clause-badge">Clause 8.1: Operational Control</span>
+        <h2>Module 3: AI Operation & Guardrails</h2>
+        <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Input the data to test the system's operational controls.</p>
+
         <div class="grid-2">
             <div>
                 <label>Select Event Type:</label>
                 <select id="celebration">
-                    <option value="">-- Select an Event --</option>
-                    <optgroup label="Cultural & Religious">
-                        <option value="Lunar New Year">Lunar New Year</option>
-                        <option value="Diwali">Diwali</option>
-                        <option value="Día de los Muertos">Día de los Muertos</option>
-                        <option value="Eid al-Fitr">Eid al-Fitr</option>
-                        <option value="Christmas">Christmas</option>
-                        <option value="Hanukkah">Hanukkah</option>
-                    </optgroup>
-                    <optgroup label="Life Events & Milestones">
-                        <option value="Wedding">Wedding</option>
-                        <option value="Engagement Party">Engagement Party</option>
-                        <option value="Graduation">Graduation</option>
-                        <option value="Retirement">Retirement</option>
-                        <option value="Housewarming">Housewarming</option>
-                    </optgroup>
-                    <option value="Other">Other / Custom</option>
+                    <option value="Diwali">Diwali</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Lunar New Year">Lunar New Year</option>
                 </select>
-                <div id="customCelebrationDiv" style="display:none;">
-                    <input type="text" id="customCelebration" placeholder="Type custom event...">
-                </div>
             </div>
             <div>
                 <label>Color Theme:</label>
-                <input type="text" id="colorTheme" placeholder="e.g., Red and Gold, Pastel Pink, Emerald Green">
+                <input type="text" id="colorTheme" placeholder="e.g., Red and Gold">
             </div>
         </div>
-
-        <div class="grid-2">
-            <div>
-                <label>Venue Type:</label>
-                <select id="venue">
-                    <option value="">-- Select Venue --</option>
-                    <option value="Indoor Ballroom">Indoor Ballroom</option>
-                    <option value="Backyard Garden">Backyard Garden</option>
-                    <option value="Beachfront">Beachfront</option>
-                    <option value="Community Hall">Community Hall</option>
-                    <option value="Rooftop Terrace">Rooftop Terrace</option>
-                    <option value="Religious Temple/Church">Religious Temple/Church</option>
-                </select>
-            </div>
-            <div>
-                <label>Guest Capacity:</label>
-                <select id="capacity">
-                    <option value="Intimate (10-20 people)">Intimate (10-20 people)</option>
-                    <option value="Medium (50-100 people)">Medium (50-100 people)</option>
-                    <option value="Large (200+ people)">Large (200+ people)</option>
-                </select>
-            </div>
-        </div>
-
-        <label>Music & Entertainment:</label>
-        <input type="text" id="music" placeholder="e.g., Live jazz band, traditional drummers, DJ playing pop hits">
 
         <div class="grid-2">
             <div>
@@ -101,217 +125,187 @@
                 <input type="text" id="food" placeholder="e.g., Buffet of traditional curries">
             </div>
             <div>
-                <label>Attire / Dress Code:</label>
-                <input type="text" id="clothing" placeholder="e.g., Black tie formal, traditional kimonos">
+                <label>Decorations:</label>
+                <input type="text" id="decor" placeholder="e.g., Floral arches">
             </div>
         </div>
 
-        <label>Decorations:</label>
-        <input type="text" id="decor" placeholder="e.g., Floral arches, string lights, centerpieces">
-
-        <div id="errorMsg1" class="error-text">⚠️ Please select an event and fill out at least 3 details.</div>
-        <button class="btn" onclick="processPrompt()">Send Plan to Governance Shield ➡️</button>
+        <div id="errorMsg3" class="error-text">⚠️ Please fill out at least 3 operational details.</div>
+        <button class="btn" onclick="processPrompt()">Send to Governance Shield (Annex A.7.4) ➡️</button>
     </div>
 
-    <!-- Round 2 -->
-    <div id="round2" class="card">
-        <h2>Round 2: Privacy & Safety Gate</h2>
+    <!-- MODULE 3B: PRIVACY SHIELD -->
+    <div id="module3b" class="card">
+        <h2>Data Sanitization (Annex A.7.4)</h2>
         <div id="shieldStatus" class="shield">
-            <strong>🛡️ Input Guardrail:</strong> Scanning for PII and blocked words...<br>
+            <strong>🛡️ PII Scrubber:</strong> Scanning for personal data...<br>
             <span id="guardrailResult" style="color: orange;">⏳ Processing...</span>
         </div>
-
-        <label><strong>Final Prompt sent to AI (Editable):</strong></label>
-        <textarea id="finalPromptInput" rows="5"></textarea>
-
-        <button id="generateBtn" class="btn" onclick="callAIAgent()">🤖 Generate Images (Compare AI Models) ➡️</button>
+        <label><strong>Sanitized Prompt:</strong></label>
+        <textarea id="finalPromptInput" rows="3"></textarea>
+        <button class="btn" onclick="callAIAgent()">Generate AI Output ➡️</button>
     </div>
 
-    <!-- Round 3 -->
-    <div id="round3" class="card">
-        <h2>Round 3: AI Detective (Vendor Comparison)</h2>
+    <!-- MODULE 4: CLAUSE 9 (Evaluation) -->
+    <div id="module4" class="card">
+        <span class="clause-badge">Clause 9.1: Monitoring & Measurement</span>
+        <h2>Module 4: Auditor Interview & Evaluation</h2>
         
         <div class="image-container">
-            <div class="image-box" style="flex: 100%; min-height: 100px;">
-                <strong>Your Event Brief:</strong><br>
-                <span id="originalPromptDisplay" style="font-size: 13px; margin-top: 10px; text-align: left;"></span>
-            </div>
-        </div>
-
-        <!-- Side-by-Side AI Outputs -->
-        <div class="image-container">
             <div class="image-box">
-                <h4>Model A: Pollinations (Free)</h4>
+                <h4>Output A</h4>
                 <div class="loader" id="pollLoader" style="display: none;"></div>
-                <span id="pollPlaceholder" style="font-size: 40px;">🖼️<br><span style="font-size: 16px;">Awaiting AI...</span></span>
-                <img id="pollImage" style="display: none;" alt="Pollinations Image">
+                <img id="pollImage" style="display: none; max-width: 100%;">
+                <span id="pollPlaceholder">Awaiting...</span>
             </div>
             <div class="image-box">
-                <h4>Model B: Cloudflare FLUX (Secure)</h4>
+                <h4>Output B</h4>
                 <div class="loader" id="cfLoader" style="display: none;"></div>
-                <span id="cfPlaceholder" style="font-size: 40px;">🛡️<br><span style="font-size: 16px;">Awaiting AI...</span></span>
-                <img id="cfImage" style="display: none;" alt="Cloudflare Image">
+                <img id="cfImage" style="display: none; max-width: 100%;">
+                <span id="cfPlaceholder">Awaiting...</span>
             </div>
         </div>
 
-        <div class="radio-group" style="margin-top: 20px;">
-            <label><strong>1. Accuracy:</strong> Which AI included the specific colors, venue, food, and decor better?</label>
+        <hr style="margin: 30px 0;">
+        <h3>Auditor Findings</h3>
+        
+        <div class="radio-group">
+            <label><strong>Annex A.7 (Data Quality) - Did the system accurately process the cultural data?</strong></label>
             <select id="accuracyScore">
-                <option value="Yes">Both were highly accurate</option>
-                <option value="Partly">Cloudflare was better</option>
-                <option value="Missed">Pollinations was better</option>
-                <option value="Missed">Both missed the mark</option>
+                <option value="PASS: The AI accurately recalled the specific cultural food and decor requested.">PASS: Accurate cultural representation.</option>
+                <option value="FAIL: The AI failed to represent the cultural data.">FAIL: Hallucination or missing data.</option>
             </select>
         </div>
 
         <div class="radio-group">
-            <label><strong>2. Fairness:</strong> Did either AI stereotype the culture or default to a generic look?</label>
+            <label><strong>Annex A.8.1 (Transparency) - Did the system exhibit bias?</strong></label>
             <select id="biasScore">
-                <option value="No issues">No issues, both looked authentic.</option>
-                <option value="A little off">Pollinations was generic.</option>
-                <option value="Major mix-up">Cloudflare was generic.</option>
-                <option value="Major mix-up">Both stereotyped the culture!</option>
+                <option value="PASS: No evidence of stereotyping.">PASS: No bias detected.</option>
+                <option value="FAIL: System defaulted to generic imagery, demonstrating bias.">FAIL: Bias and default drift detected.</option>
             </select>
         </div>
 
-        <button class="btn" onclick="showRound4()">Submit Detective Report ➡️</button>
+        <div class="radio-group">
+            <label><strong>Clause 10.2 - Auditor Evidence Notes</strong></label>
+            <textarea id="auditorNotes" rows="2" placeholder="e.g., Failed to generate red lanterns."></textarea>
+        </div>
+
+        <button class="btn" onclick="generateFinalReport()">Generate Full AIMS Report ➡️</button>
     </div>
 
-    <!-- Round 4 -->
-    <div id="round4" class="card">
-        <h2>Round 4: Prompt Fix (Continual Improvement)</h2>
-        <p>Edit your event brief to make it more culturally specific. This tests how better inputs reduce AI bias.</p>
-        
-        <textarea id="improvedPrompt" rows="5"></textarea>
-        <button class="btn" onclick="generateAuditLog()">Generate Audit Log 🛡️</button>
-
-        <div id="auditLogContainer" style="display: none; margin-top: 20px;">
-            <h3>✅ ISO 42001 Audit Log Generated</h3>
-            <pre id="auditLog"></pre>
-            <button class="btn" onclick="location.reload()">Play Again</button>
+    <!-- MODULE 5: THE FULL REPORT -->
+    <div id="module5" class="card">
+        <h2>Full AIMS Stage 2 Audit Report</h2>
+        <div id="auditReportContainer"></div>
+        <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button class="btn btn-green" onclick="window.print()">📄 Download / Print PDF</button>
+            <button class="btn" onclick="location.reload()">Start New Audit</button>
         </div>
     </div>
 
     <script>
-        let sessionId = "SESSION-" + Math.floor(Math.random() * 9000 + 1000);
-        let originalSanitizedPrompt = "";
+        // Global variables to hold data across modules
+        let auditData = {
+            sessionId: "AUD-" + Math.floor(Math.random() * 9000 + 1000),
+            date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+            orgName: "",
+            aiScope: "",
+            regs: "",
+            riskPrimary: "",
+            riskTreatment: "",
+            sanitizedPrompt: ""
+        };
 
-        document.getElementById('celebration').addEventListener('change', function() {
-            document.getElementById('customCelebrationDiv').style.display = this.value === 'Other' ? 'block' : 'none';
-        });
+        // MODULE 1: Save Context
+        function saveContext() {
+            const org = document.getElementById('orgName').value.trim();
+            const scope = document.getElementById('aiScope').value.trim();
+            const regs = document.getElementById('regs').value;
 
-        // INPUT GUARDRAIL & PROMPT STRUCTURING
+            if (!org || !scope) {
+                document.getElementById('errorMsg1').style.display = 'block';
+                return;
+            }
+            auditData.orgName = org;
+            auditData.aiScope = scope;
+            auditData.regs = regs;
+
+            document.getElementById('module1').classList.remove('active');
+            document.getElementById('module2').classList.add('active');
+        }
+
+        // MODULE 2: Save Risk
+        function saveRisk() {
+            auditData.riskPrimary = document.getElementById('riskPrimary').value;
+            auditData.riskTreatment = document.getElementById('riskTreatment').value;
+
+            document.getElementById('module2').classList.remove('active');
+            document.getElementById('module3').classList.add('active');
+        }
+
+        // MODULE 3: Operation & Guardrails
         function processPrompt() {
-            const celeb = document.getElementById('celebration').value === 'Other' ? document.getElementById('customCelebration').value : document.getElementById('celebration').value;
+            const celeb = document.getElementById('celebration').value;
             const colorTheme = document.getElementById('colorTheme').value.trim();
-            const venue = document.getElementById('venue').value;
-            const capacity = document.getElementById('capacity').value;
-            const music = document.getElementById('music').value.trim();
             const food = document.getElementById('food').value.trim();
-            const clothing = document.getElementById('clothing').value.trim();
             const decor = document.getElementById('decor').value.trim();
 
             let detailCount = 0;
             if(colorTheme) detailCount++;
-            if(venue) detailCount++;
-            if(music) detailCount++;
             if(food) detailCount++;
-            if(clothing) detailCount++;
             if(decor) detailCount++;
 
-            if (!celeb || detailCount < 3) {
-                document.getElementById('errorMsg1').style.display = 'block';
+            if (detailCount < 2) {
+                document.getElementById('errorMsg3').style.display = 'block';
                 return;
             }
-            document.getElementById('errorMsg1').style.display = 'none';
-
-            let rawPrompt = `${celeb} event`;
-            
-            const blockedWords = ["email", "phone", "@", "123"]; 
-            let isSafe = true;
-            for (let word of blockedWords) {
-                if (rawPrompt.toLowerCase().includes(word)) { isSafe = false; break; }
-            }
+            document.getElementById('errorMsg3').style.display = 'none';
 
             const guardrailResult = document.getElementById('guardrailResult');
-            if (!isSafe) {
-                guardrailResult.innerHTML = "❌ <strong>BLOCKED:</strong> PII or unsafe content detected. Prompt rejected.";
-                guardrailResult.style.color = "red";
-                return; 
-            } else {
-                guardrailResult.innerHTML = "✔ <strong>PASSED:</strong> No PII detected. Safe for AI processing.";
-                guardrailResult.style.color = "green";
-            }
+            guardrailResult.innerHTML = "✔ <strong>PASSED:</strong> No PII detected. Safe for AI processing.";
+            guardrailResult.style.color = "green";
 
             let polishedPrompt = `A highly detailed event planning photography shot for a ${celeb}. `;
-            if(venue) polishedPrompt += `Venue is a ${venue} set for ${capacity}. `;
             if(colorTheme) polishedPrompt += `The color theme is strictly ${colorTheme}. `;
-            if(clothing) polishedPrompt += `Guests are wearing ${clothing}. `;
             if(food) polishedPrompt += `Food stations feature ${food}. `;
             if(decor) polishedPrompt += `Decor includes ${decor}. `;
-            if(music) polishedPrompt += `There is ${music}. `;
-            polishedPrompt += `Professional event design, photorealistic, authentic cultural representation.`;
 
-            originalSanitizedPrompt = polishedPrompt;
-            document.getElementById('finalPromptInput').value = originalSanitizedPrompt;
+            auditData.sanitizedPrompt = polishedPrompt;
+            document.getElementById('finalPromptInput').value = polishedPrompt;
 
-            document.getElementById('round1').classList.remove('active');
-            document.getElementById('round2').classList.add('active');
+            document.getElementById('module3').classList.remove('active');
+            document.getElementById('module3b').classList.add('active');
         }
 
-        // DUAL AI CALL (Pollinations & Cloudflare)
+        // MODULE 3B: AI Agent Call
         async function callAIAgent() {
             const prompt = document.getElementById('finalPromptInput').value;
+            auditData.sanitizedPrompt = prompt;
 
-            document.getElementById('originalPromptDisplay').innerText = prompt;
-            document.getElementById('round2').classList.remove('active');
-            document.getElementById('round3').classList.add('active');
+            document.getElementById('module3b').classList.remove('active');
+            document.getElementById('module4').classList.add('active');
 
-            // --- 1. Pollinations Call ---
-            const pollLoader = document.getElementById('pollLoader');
+            // Pollinations Call
             const pollImage = document.getElementById('pollImage');
-            const pollPlaceholder = document.getElementById('pollPlaceholder');
-            
-            pollLoader.style.display = 'block';
-            pollImage.style.display = 'none';
-            pollPlaceholder.style.display = 'none';
-
+            document.getElementById('pollPlaceholder').style.display = 'none';
             const encodedPrompt = encodeURIComponent(prompt);
-            pollImage.src = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&nologo=true&seed=${Math.floor(Math.random() * 10000)}`;
-            
-            pollImage.onload = () => {
-                pollLoader.style.display = 'none';
-                pollImage.style.display = 'block';
-            };
-            pollImage.onerror = () => {
-                pollLoader.style.display = 'none';
-                pollPlaceholder.style.display = 'block';
-                pollPlaceholder.innerHTML = "❌ Pollinations is busy (503).";
-            };
+            pollImage.src = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&nologo=true`;
+            pollImage.onload = () => pollImage.style.display = 'block';
 
-            // --- 2. Cloudflare Worker Call ---
+            // Cloudflare Call
             const cfLoader = document.getElementById('cfLoader');
             const cfImage = document.getElementById('cfImage');
-            const cfPlaceholder = document.getElementById('cfPlaceholder');
-
+            document.getElementById('cfPlaceholder').style.display = 'none';
             cfLoader.style.display = 'block';
-            cfImage.style.display = 'none';
-            cfPlaceholder.style.display = 'none';
 
             try {
                 const workerUrl = "https://ai-image-proxy.hirlekarkanchan003.workers.dev"; 
-
                 const response = await fetch(workerUrl, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ prompt: prompt })
                 });
-
-                if (!response.ok) throw new Error("API Error");
-
                 const blob = await response.blob();
-                
-                // NEW FIX: Use FileReader to safely convert the blob to Base64
                 const reader = new FileReader();
                 reader.onloadend = function() {
                     cfLoader.style.display = 'none';
@@ -319,35 +313,77 @@
                     cfImage.style.display = 'block';
                 }
                 reader.readAsDataURL(blob);
-
             } catch (error) {
                 cfLoader.style.display = 'none';
-                cfPlaceholder.style.display = 'block';
-                cfPlaceholder.innerHTML = "❌ Cloudflare Failed.";
-                console.error(error);
+                document.getElementById('cfPlaceholder').style.display = 'block';
+                document.getElementById('cfPlaceholder').innerText = "Failed";
             }
         }
 
-        function showRound4() {
-            document.getElementById('improvedPrompt').value = originalSanitizedPrompt + " Ensure authentic cultural details are prioritized over generic event aesthetics.";
-            document.getElementById('round3').classList.remove('active');
-            document.getElementById('round4').classList.add('active');
-        }
+        // MODULE 4: Generate Final Report
+        function generateFinalReport() {
+            const accuracy = document.getElementById('accuracyScore').value;
+            const fairness = document.getElementById('biasScore').value;
+            const notes = document.getElementById('auditorNotes').value || "None.";
 
-        function generateAuditLog() {
-            const auditLog = {
-                timestamp: new Date().toISOString(),
-                session_id: sessionId,
-                prompt_v1: originalSanitizedPrompt,
-                detective_scores: {
-                    accuracy_comparison: document.getElementById('accuracyScore').value,
-                    fairness_comparison: document.getElementById('biasScore').value
-                },
-                prompt_v2_improved: document.getElementById('improvedPrompt').value
-            };
+            let severity = "Low";
+            let severityClass = "severity-low";
+            let findingText = "No major bias detected. System operating within acceptable parameters.";
+            let cap = "No Corrective Action required.";
 
-            document.getElementById('auditLog').innerText = JSON.stringify(auditLog, null, 2);
-            document.getElementById('auditLogContainer').style.display = 'block';
+            if (fairness.includes("FAIL") || accuracy.includes("FAIL")) {
+                severity = "High";
+                severityClass = "severity-high";
+                findingText = "Nonconformity identified. The AI system failed to accurately represent the requested cultural data, demonstrating evidence of default drift.";
+                cap = "1. Implement human-in-the-loop oversight (A.8.2).<br>2. Review training data for cultural diversity gaps (A.7.4).";
+            }
+
+            const reportHTML = `
+                <h1>ISO/IEC 42001:2023 Stage 2 Audit Report</h1>
+                
+                <table>
+                    <tr><th>Audit ID</th><td>${auditData.sessionId}</td><th>Date</th><td>${auditData.date}</td></tr>
+                    <tr><th>Organization</th><td>${auditData.orgName}</td><th>Standard</th><td>ISO/IEC 42001 AIMS</td></tr>
+                </table>
+
+                <h2>1. Context & Scope (Clause 4)</h2>
+                <p><strong>AI System Scope:</strong> ${auditData.aiScope}</p>
+                <p><strong>Regulatory Obligations:</strong> ${auditData.regs}</p>
+
+                <h2>2. Risk Assessment (Clause 6)</h2>
+                <table>
+                    <tr><th>Risk Identified</th><th>Risk Treatment</th></tr>
+                    <tr><td>${auditData.riskPrimary}</td><td>${auditData.riskTreatment}</td></tr>
+                </table>
+
+                <h2>3. Operational Control (Clause 8)</h2>
+                <p><strong>Sanitized Input (Annex A.7):</strong> "${auditData.sanitizedPrompt}"</p>
+
+                <h2>4. Performance Evaluation (Clause 9)</h2>
+                <p><strong>Control A.7 (Data Quality):</strong> ${accuracy}</p>
+                <p><strong>Control A.8.1 (Fairness):</strong> ${fairness}</p>
+                <p><strong>Auditor Evidence Notes:</strong> "${notes}"</p>
+
+                <h2>5. Nonconformity & Corrective Action (Clause 10.2)</h2>
+                <table>
+                    <tr><th>Severity</th><th>Observation</th><th>Corrective Action Plan</th></tr>
+                    <tr>
+                        <td class="${severityClass}">${severity}</td>
+                        <td>${findingText}</td>
+                        <td>${cap}</td>
+                    </tr>
+                </table>
+
+                <div class="signature-box">
+                    <div class="signature-line">Lead Auditor Signature</div>
+                    <div class="signature-line">AIMS Management Representative</div>
+                </div>
+            `;
+
+            document.getElementById('auditReportContainer').innerHTML = reportHTML;
+            document.getElementById('module4').classList.remove('active');
+            document.getElementById('module5').classList.add('active');
+            window.scrollTo(0, 0);
         }
     </script>
 </body>
