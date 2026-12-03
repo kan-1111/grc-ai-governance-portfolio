@@ -299,7 +299,7 @@
             cfPlaceholder.style.display = 'none';
 
             try {
-                // REPLACE WITH YOUR ACTUAL CLOUDFLARE URL
+                // YOUR ACTUAL CLOUDFLARE URL
                 const workerUrl = "https://ai-image-proxy.hirlekarkanchan003.workers.dev"; 
 
                 const response = await fetch(workerUrl, {
@@ -311,16 +311,19 @@
                 if (!response.ok) throw new Error("API Error");
 
                 const blob = await response.blob();
-                const imageUrl = URL.createObjectURL(blob);
                 
-                cfLoader.style.display = 'none';
-                cfImage.src = imageUrl;
-                cfImage.style.display = 'block';
+                // FIXED: Convert the Blob to an Object URL and display it
+                cfImage.src = URL.createObjectURL(blob);
+                
+                cfImage.onload = () => {
+                    cfLoader.style.display = 'none';
+                    cfImage.style.display = 'block';
+                };
 
             } catch (error) {
                 cfLoader.style.display = 'none';
                 cfPlaceholder.style.display = 'block';
-                cfPlaceholder.innerHTML = "❌ Cloudflare Failed.<br>Check deployment.";
+                cfPlaceholder.innerHTML = "❌ Cloudflare Failed.<br>Check console.";
                 console.error(error);
             }
         }
