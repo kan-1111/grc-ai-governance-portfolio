@@ -1,1 +1,23 @@
-{}
+{
+  "policy_id": "GS-25-002",
+  "title": "Procurement of AI Tools Guidelines for Responsible Use",
+  "effective_date": "2025-07-01",
+  "scope_and_authority": [
+    "O.C.G.A. 50-25-4(a)(10)",
+    "O.C.G.A. 50-25-4(a)(21)",
+    "PM-04-001",
+    "PS-08-005"
+  ],
+  "key_principles": [
+    "Data-Driven",
+    "Benefit & Risk Assessment",
+    "Challenge-Focused",
+    "Governance & Assurance",
+    "Explainability & Openness",
+    "Lifecycle Management"
+  ],
+  "rfp_preparation_sections": 12,
+  "rfp_evaluation_guidelines": 13,
+  "requires_algorithmic_impact_assessment": true,
+  "requires_pilot_before_full_deployment_where_feasible": true
+}
