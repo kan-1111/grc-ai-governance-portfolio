@@ -23,7 +23,7 @@
     "sandbox_requires_non_pii_and_red_teaming": true,
     "annual_genai_audit_required": true,
     "annual_audit_areas": ["accuracy_and_performance", "bias_and_impact_analysis", "system_vulnerabilities"],
-    "significant_incident_reporting_hours_to_gta_ai_office": 72
+    "significant_incident_reporting_hours_to_gta_ai_office": 50
   },
   "prohibited_genai_actions": [
     "unreviewed_official_or_public_content",
