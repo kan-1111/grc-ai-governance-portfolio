@@ -1,1 +1,20 @@
-{}
+{
+  "policy_id": "PLAYBOOK-LOCAL-GOV-AI-v1.0",
+  "title": "Local Government AI Playbook: A Start-from-Scratch Guide for Cities and Counties",
+  "version": "1.0",
+  "date": "2026-09",
+  "author": "Nikhil J. Deshpande",
+  "model": "Central guardrails, distributed innovation, proportional oversight, and human accountability",
+  "risk_tiers": ["Low risk", "Moderate risk", "High risk", "Default prohibited"],
+  "delivery_lanes": ["Lane A: Workforce productivity", "Lane B: AI-enabled IT projects and public services"],
+  "lifecycle_gates_count": 8,
+  "incident_response_steps_count": 9,
+  "appendices": [
+    "Appendix A: AI use-case intake form",
+    "Appendix B: AI impact and risk checklist",
+    "Appendix C: Pilot charter",
+    "Appendix D: Public AI register entry",
+    "Appendix E: One-page launch checklist"
+  ],
+  "not_legal_advice": true
+}
