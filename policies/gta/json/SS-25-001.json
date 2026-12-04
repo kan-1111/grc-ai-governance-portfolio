@@ -1,1 +1,9 @@
-{}
+{
+  "policy_id": "SS-25-001",
+  "title": "Generative AI Responsible Use",
+  "effective_date": "2025-07-01",
+  "completeness": "PARTIAL_TEXT_AT_END",
+  "source_pdf": "Generative AI Responsible Use SS-25-001.pdf",
+  "pages": 9,
+  "notes": "Structured metadata record for SS-25-001; full PDF text should be stored alongside this record in the repository."
+}
