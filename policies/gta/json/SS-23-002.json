@@ -1,1 +1,39 @@
-{}
+{
+  "policy_id": "SS-23-002",
+  "title": "Artificial Intelligence Responsible Use",
+  "effective_date": "2023-12-12",
+  "review_date": "2026-09-17",
+  "scope_and_authority": [
+    "O.C.G.A. 50-25-4(a)(8)",
+    "O.C.G.A. 50-25-4(a)(20)",
+    "PM-04-001",
+    "PS-08-005"
+  ],
+  "controls": {
+    "use_only_for_intended_and_approved_purpose": true,
+    "report_ai_tools_to_gta_email": "gta.psg@gta.ga.gov",
+    "bsr_required_before_procurement": true,
+    "ai_not_sole_decision_maker_consequential": true,
+    "human_reviewer_can_question_reject_override": true,
+    "public_ai_no_false_human_representation": true,
+    "public_ai_no_unauthorized_commitments": true,
+    "sensitive_data_requires_auth_and_protection": true,
+    "data_minimization_required": true,
+    "role_based_training_required": true,
+    "report_misuse_to_cio_or_exec_and_gta_ois": true,
+    "open_records_confidentiality_ref": ["O.C.G.A. 50-18-72(25)", "O.C.G.A. 50-18-72(44)"],
+    "state_cio_or_gta_ois_termination_authority": true,
+    "contingency_plan_standard": "SS-08-045",
+    "vendor_rai_framework_disclosure_within_days": 30,
+    "vendor_discloses_state_data_model_training": true,
+    "vendor_and_subcontractor_accountability": true
+  },
+  "bias_types_tracked": ["data_bias", "algorithmic_bias", "automation_bias", "confirmation_bias"],
+  "unintentional_misuse_types": [
+    "bias_and_discrimination",
+    "privacy_violations",
+    "inaccurate_or_misleading_information",
+    "inappropriate_content",
+    "over_reliance_on_ai"
+  ]
+}
