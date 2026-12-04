@@ -1,1 +1,35 @@
-{}
+{
+  "policy_id": "PS-23-001",
+  "title": "Enterprise Artificial Intelligence Responsible Use",
+  "issue_date": "2023-10-05",
+  "effective_date": "2023-10-05",
+  "review_date": "2026-08-21",
+  "scope_and_authority": [
+    "O.C.G.A. 50-25-4(a)(8)",
+    "O.C.G.A. 50-25-4(a)(20)",
+    "O.C.G.A. 50-25-4(a)(28)",
+    "PM-04-001",
+    "PS-08-005"
+  ],
+  "agency_exclusions": [
+    "judicial_branch",
+    "legislative_branch",
+    "georgia_department_of_defense",
+    "elected_constitutional_officers",
+    "university_system_of_georgia",
+    "title_11_article_9_part_4_excluded_authorities"
+  ],
+  "controls": {
+    "pre_procurement_gta_review_required": true,
+    "applies_to_embedded_ai_features": true,
+    "follows_state_policies_and_standards": true
+  },
+  "referenced_frameworks": [
+    "NIST SP 800-53 Rev 5",
+    "NIST SP 800-53B",
+    "NIST AI RMF",
+    "NIST AI 600-1",
+    "GovRAMP Security Program (NIST SP 800-53 Rev 5)",
+    "GovRAMP AI Self-Reporting Addendum"
+  ]
+}
