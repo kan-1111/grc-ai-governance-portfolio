@@ -1,1 +1,18 @@
-{}
+{
+  "policy_id": "GUIDANCE-STATE-ORGS",
+  "title": "Guidance for State Organizations (GTA & AI Council)",
+  "expands": ["PS-23-001", "SS-23-002"],
+  "completeness": "PARTIAL_TEXT_AT_END",
+  "controls": {
+    "prior_gta_authorization_required_for_regular_use": true,
+    "use_pre_vetted_tools_and_version_specific_approval": true,
+    "record_prompts_and_responses_outside_platform": true,
+    "hitl_required": true,
+    "cite_and_double_check_facts": true,
+    "prohibit_ai_note_takers_in_teams_and_conferencing": true,
+    "check_for_dot_ai_bot_attendees": true,
+    "work_email_only_and_opt_out_of_data_collection": true,
+    "align_with_georgia_computer_data_privacy_act": true,
+    "screen_for_algorithm_cognitive_confirmation_bias": true
+  }
+}
