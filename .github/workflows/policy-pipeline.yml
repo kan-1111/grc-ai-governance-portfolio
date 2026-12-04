@@ -1,1 +1,31 @@
+name: GTA Policy-as-Code Checks
 
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  gta-policy-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Conftest
+        uses: instrumenta/conftest-action@v1
+
+      - name: Validate GTA index and policy JSON syntax
+        run: |
+          python -m json.tool policies/gta/index.json > /dev/null
+          for f in policies/gta/json/*.json; do
+            python -m json.tool "$f" > /dev/null
+          done
+
+      - name: Run Rego policy-as-code checks
+        run: conftest test policies/gta/json -p rego/gta_suite_check.rego
