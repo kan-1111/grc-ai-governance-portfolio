@@ -1,1 +1,142 @@
-{}
+{
+  "suite_id": "GTA-AI-GOVERNANCE-2026",
+  "jurisdiction": "State of Georgia, USA",
+  "authority_body": "Georgia Technology Authority (GTA) & AI Council",
+  "documents": [
+    {
+      "id": "PS-23-001",
+      "type": "Policy",
+      "title": "Enterprise Artificial Intelligence Responsible Use",
+      "issue_date": "2023-10-05",
+      "effective_date": "2023-10-05",
+      "review_date": "2026-08-21",
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/PS-23-001.json",
+      "md_path": "policies/gta/md/PS-23-001.md"
+    },
+    {
+      "id": "SS-23-002",
+      "type": "Standard",
+      "title": "Artificial Intelligence Responsible Use",
+      "issue_date": null,
+      "effective_date": "2023-12-12",
+      "review_date": "2026-09-17",
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/SS-23-002.json",
+      "md_path": "policies/gta/md/SS-23-002.md"
+    },
+    {
+      "id": "SS-25-001",
+      "type": "Standard",
+      "title": "Generative AI Responsible Use",
+      "issue_date": null,
+      "effective_date": "2025-07-01",
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "PARTIAL_TEXT_AT_END",
+      "notes": "PDF (9 pages) provided; extracted text ends mid-sentence in 'How to cite an AI model?'",
+      "json_path": "policies/gta/json/SS-25-001.json",
+      "md_path": "policies/gta/md/SS-25-001.md"
+    },
+    {
+      "id": "PS-25-001",
+      "type": "Policy",
+      "title": "Generative AI Responsible Use",
+      "issue_date": null,
+      "effective_date": "2025-07-01",
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/PS-25-001.json",
+      "md_path": "policies/gta/md/PS-25-001.md"
+    },
+    {
+      "id": "GS-25-001",
+      "type": "Guideline",
+      "title": "Generative AI Guidelines for Responsible Use",
+      "issue_date": null,
+      "effective_date": "2025-07-01",
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/GS-25-001.json",
+      "md_path": "policies/gta/md/GS-25-001.md"
+    },
+    {
+      "id": "GS-25-002",
+      "type": "Guideline",
+      "title": "Procurement of AI Tools Guidelines for Responsible Use",
+      "issue_date": null,
+      "effective_date": "2025-07-01",
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/GS-25-002.json",
+      "md_path": "policies/gta/md/GS-25-002.md"
+    },
+    {
+      "id": "GUIDANCE-STATE-ORGS",
+      "type": "Guidance",
+      "title": "Guidance for State Organizations (GTA & AI Council)",
+      "issue_date": null,
+      "effective_date": null,
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "PARTIAL_TEXT_AT_END",
+      "notes": "Pasted text ends mid-sentence under 'Do not enter personally-identifying or confidential information'",
+      "json_path": "policies/gta/json/GUIDANCE-STATE-ORGS.json",
+      "md_path": "policies/gta/md/GUIDANCE-STATE-ORGS.md"
+    },
+    {
+      "id": "ETHICS-ETHICSDNA",
+      "type": "Ethics Framework",
+      "title": "Ethics Framework — EthicsDNA Project (University of North Georgia)",
+      "issue_date": null,
+      "effective_date": null,
+      "review_date": null,
+      "status": "REFERENCE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/ETHICS-ETHICSDNA.json",
+      "md_path": "policies/gta/md/ETHICS-ETHICSDNA.md"
+    },
+    {
+      "id": "PLAYBOOK-LOCAL-GOV-AI-v1.0",
+      "type": "Playbook",
+      "title": "Local Government AI Playbook: A Start-from-Scratch Guide for Cities and Counties (Version 1.0)",
+      "author": "Nikhil J. Deshpande",
+      "issue_date": "2026-09",
+      "effective_date": "2026-09",
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/PLAYBOOK-LOCAL-GOV-AI-v1.0.json",
+      "md_path": "policies/gta/md/PLAYBOOK-LOCAL-GOV-AI-v1.0.md"
+    },
+    {
+      "id": "GUIDANCE-AI-TOOLS-USE",
+      "type": "Guidance",
+      "title": "Guidance for the Use of AI Tools",
+      "issue_date": null,
+      "effective_date": null,
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "COMPLETE",
+      "json_path": "policies/gta/json/GUIDANCE-AI-TOOLS-USE.json",
+      "md_path": "policies/gta/md/GUIDANCE-AI-TOOLS-USE.md"
+    },
+    {
+      "id": "DIRECTORY-AI-TOOLS-EXCERPT",
+      "type": "Directory",
+      "title": "AI Tool Directory (Pasted Excerpt: 9 of 26 entries)",
+      "issue_date": null,
+      "effective_date": null,
+      "review_date": null,
+      "status": "ACTIVE",
+      "completeness": "EXCERPT_9_OF_26",
+      "json_path": "policies/gta/json/DIRECTORY-AI-TOOLS-EXCERPT.json",
+      "md_path": "policies/gta/md/DIRECTORY-AI-TOOLS-EXCERPT.md"
+    }
+  ]
+}
