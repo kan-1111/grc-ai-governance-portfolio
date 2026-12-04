@@ -1,1 +1,40 @@
-{}
+{
+  "policy_id": "PS-25-001",
+  "title": "Generative AI Responsible Use",
+  "effective_date": "2025-07-01",
+  "scope_and_authority": [
+    "O.C.G.A. 50-25-4(a)(8)",
+    "O.C.G.A. 50-25-4(a)(20)",
+    "PM-04-001",
+    "PS-08-005"
+  ],
+  "high_risk_use_case_impacts": ["legal_rights", "access_to_benefits", "public_safety", "public_trust"],
+  "controls": {
+    "human_review_and_validation_required": true,
+    "standardized_attribution_required": true,
+    "attribution_fields": ["genai_tool_name", "prompt_or_task_summary", "reviewer_or_editor_name"],
+    "pii_phi_regulated_data_prohibited_without_ai_office_approval": true,
+    "data_minimization_required": true,
+    "state_credentials_required_no_personal_email": true,
+    "advance_gta_procurement_approval_url": "https://ai.georgia.gov/ai-application-and-tool-request-form",
+    "annual_starr_inventory_reporting_required": true,
+    "records_retention_and_open_records_compliance": true,
+    "horizons_innovation_lab_proposal_url": "https://ai.georgia.gov/innovation-lab/how-do-i-submit-project-innovation-lab",
+    "sandbox_requires_non_pii_and_red_teaming": true,
+    "annual_genai_audit_required": true,
+    "annual_audit_areas": ["accuracy_and_performance", "bias_and_impact_analysis", "system_vulnerabilities"],
+    "significant_incident_reporting_hours_to_gta_ai_office": 48
+  },
+  "prohibited_genai_actions": [
+    "unreviewed_official_or_public_content",
+    "autonomous_publishing_to_web_email_or_social",
+    "unreviewed_genai_code_in_production",
+    "analyzing_pii_or_regulated_data",
+    "legal_disciplinary_or_eligibility_decisions",
+    "employee_performance_assessment_or_personalized_advice",
+    "legal_medical_or_emergency_chatbot_answers",
+    "deepfakes_impersonations_or_sensitive_likenesses",
+    "sole_reliance_for_accessibility_or_legal_translation",
+    "legal_advice_or_compliance_determination"
+  ]
+}
