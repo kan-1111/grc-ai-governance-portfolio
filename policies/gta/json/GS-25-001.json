@@ -1,1 +1,31 @@
-{}
+{
+  "policy_id": "GS-25-001",
+  "title": "Generative AI Guidelines for Responsible Use",
+  "effective_date": "2025-07-01",
+  "scope_and_authority": [
+    "O.C.G.A. 50-25-4(a)(8)",
+    "O.C.G.A. 50-25-4(a)(21)",
+    "PM-04-001",
+    "PS-08-005"
+  ],
+  "guiding_principles_5": [
+    "Implement Responsible Systems",
+    "Ensure Ethical and Fair Use of Automated Decisions",
+    "Maintain Data Quality and Privacy",
+    "Keep AI Usage Transparent",
+    "Keep Human Involvement at the Center"
+  ],
+  "bias_types_tracked": ["algorithm_bias", "cognitive_bias", "confirmation_bias"],
+  "controls": {
+    "use_pre_vetted_tools_and_approved_versions": true,
+    "record_prompts_and_responses_outside_tool": true,
+    "hitl_required_no_automated_resume_rejection": true,
+    "double_check_facts_against_reliable_sources": true,
+    "no_pii_or_confidential_data_in_prompts": true,
+    "work_email_only_and_opt_out_of_data_collection": true,
+    "align_with_georgia_computer_data_privacy_act": true,
+    "virtual_meeting_ai_note_takers_discouraged_and_check_dot_ai": true,
+    "meeting_recordings_and_transcripts_are_public_records": true,
+    "label_all_ai_generated_content": true
+  }
+}
