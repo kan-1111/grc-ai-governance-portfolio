@@ -1,1 +1,17 @@
-{}
+{
+  "policy_id": "DIRECTORY-AI-TOOLS-EXCERPT",
+  "title": "AI Tool Directory",
+  "pagination_note": "Showing 1-25 of 26 (9 entries present in provided excerpt)",
+  "restricted_data_without_explicit_auth_and_secure_env": ["PII", "PHI", "FTI", "Classified materials"],
+  "tools_in_excerpt": [
+    {"name": "AIDA (Artificial Intelligence Data Assessor)", "status": "APPROVED_WITH_VALIDATION", "notes": "Staff validation required; not sole basis for high-impact decisions"},
+    {"name": "AI transcription tools", "status": "NOT_APPROVED", "notes": "No use cases approved at this time for general-purpose AI transcription tools"},
+    {"name": "AWS Bedrock", "status": "APPROVED_WITH_CONTROLS", "notes": "Requires technical capacity, governance controls, and security/privacy/output review"},
+    {"name": "Box AI", "status": "APPROVED_WITH_REVIEW", "notes": "Approved Box documents; staff review for accuracy, nuance, and sensitive content"},
+    {"name": "Canvas – AI Ignite", "status": "APPROVED", "notes": "Courses, lessons, assessments, and instructional materials aligned with standards"},
+    {"name": "CaseGuard Studio", "status": "APPROVED_LOCAL_MANAGED_ONLY", "notes": "Redaction assistance; local installation on agency-managed devices only"},
+    {"name": "Cornersone LMS AI", "status": "APPROVED_WITH_REVIEW", "notes": "Drafting/organizing training content; review accuracy, accessibility, and policy alignment"},
+    {"name": "Correctional Training Scenario Specialist", "status": "APPROVED", "notes": "Interactive AI training scenarios and immediate feedback"},
+    {"name": "Cursor", "status": "APPROVED", "notes": "AI-assisted code generation, refactoring, debugging, and repo-level analysis"}
+  ]
+}
