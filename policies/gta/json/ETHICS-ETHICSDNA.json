@@ -1,1 +1,43 @@
-{}
+{
+  "policy_id": "ETHICS-ETHICSDNA",
+  "title": "Ethics Framework — EthicsDNA Project (University of North Georgia)",
+  "shift_type": "infrastructural_change_and_ethics_making",
+  "tensions": ["autonomy_vs_community", "reason_vs_experience"],
+  "process_steps": [
+    "ask_core_questions_to_research",
+    "reflect_and_prioritize_values_in_tension",
+    "take_action_and_check_blind_spots_and_impacts"
+  ],
+  "pillars": {
+    "Progress": {
+      "values": ["Adaptability", "Commitment", "Curiosity", "Growth", "Innovation"],
+      "existential_question": "What does it mean to be human?",
+      "practical_question": "What do you want this tool to do?",
+      "questions_count": 5
+    },
+    "Trust": {
+      "values": ["Accountability", "Caring", "Honesty", "Integrity", "Respect"],
+      "existential_question": "Who and what can we trust?",
+      "practical_question": "What agreements do you need with other stakeholders?",
+      "questions_count": 8
+    },
+    "Opportunity": {
+      "values": ["Fairness", "Equity", "Inclusion", "Reliability", "Teamwork"],
+      "existential_question": "Will all people be able to access the technology?",
+      "practical_question": "What do you need so that all can use the technology?",
+      "questions_count": 6
+    },
+    "Protection": {
+      "values": ["Authenticity", "Courage", "Ethical excellence", "Loyalty", "Service"],
+      "existential_question": "How do we balance freedom and protection?",
+      "practical_question": "What do you need so users are safe?",
+      "questions_count": 6
+    },
+    "Forecast": {
+      "values": [],
+      "existential_question": "How do we anticipate a future with technologies that continue to evolve?",
+      "practical_question": "What might happen in the future?",
+      "questions_count": 5
+    }
+  }
+}
