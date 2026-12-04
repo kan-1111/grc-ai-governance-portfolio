@@ -1,1 +1,29 @@
-{}
+{
+  "policy_id": "GUIDANCE-AI-TOOLS-USE",
+  "title": "Guidance for the Use of AI Tools",
+  "core_principles": [
+    "Human Oversight",
+    "Transparency",
+    "Accountability",
+    "Data Privacy and Security",
+    "Fairness and Bias Mitigation",
+    "Training and Awareness"
+  ],
+  "prohibited_uses": [
+    "Process Sensitive or Regulated Data",
+    "Make Autonomous or High-stakes Decisions",
+    "Provide Official Legal, Medical, or Policy Advice",
+    "Bypass Human Review",
+    "Engage in Discriminatory or Harmful Practices",
+    "Misrepresent AI Capabilities",
+    "Conduct Unauthorized Surveillance or Profiling",
+    "Train AI Models with Agency Data Without Approval"
+  ],
+  "implementation_requirements": {
+    "use_approved_secure_environments": true,
+    "require_mfa_and_rbac": true,
+    "accessibility_standards": ["WCAG", "Section 508"],
+    "regular_usage_and_configuration_audits": true,
+    "report_incidents_per_agency_and_gta_protocols": true
+  }
+}
