@@ -28,4 +28,4 @@ jobs:
           done
 
       - name: Run Rego policy-as-code checks
-        run: conftest test policies/gta/json -p rego/gta_suite_check.rego
+        run: conftest test policies/gta/json -p rego/gta_suite_check.rego --namespace gta.suite
