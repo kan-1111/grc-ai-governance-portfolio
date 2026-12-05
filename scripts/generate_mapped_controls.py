@@ -1,25 +1,29 @@
 import argparse
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
-import uuid
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Extract testable controls from a policy .md file and generate mapped controls + OSCAL JSON."
+        description="Compile testable policy JSON for Rego from a policy .md file and an OSCAL JSON file."
     )
     parser.add_argument(
         "--policy-id",
         required=True,
-        help="Policy identifier prefix (e.g., PS-25-001, SS-23-002)",
+        help="Policy identifier (e.g., PS-25-001, SS-23-002)",
     )
     parser.add_argument(
         "--input",
         required=True,
         type=Path,
-        help="Path to extracted policy .md or .txt file",
+        help="Path to policy .md file",
+    )
+    parser.add_argument(
+        "--oscal",
+        required=True,
+        type=Path,
+        help="Path to input OSCAL JSON file (catalog, profile, component-definition, or assessment-results)",
     )
     parser.add_argument(
         "--source-pdf",
@@ -32,27 +36,50 @@ def parse_args() -> argparse.Namespace:
         help="Effective date in YYYY-MM-DD format",
     )
     parser.add_argument(
-        "--controls-output",
+        "--output",
         type=Path,
         default=None,
-        help="Output path for testable controls JSON (default: policies/gta/json/<POLICY_ID>_controls_mapped.json)",
-    )
-    parser.add_argument(
-        "--oscal-output",
-        type=Path,
-        default=None,
-        help="Output path for OSCAL catalog JSON (default: oscal/catalogs/<policy-id>-catalog.json)",
-    )
-    parser.add_argument(
-        "--policy-title",
-        default=None,
-        help="Title used in OSCAL metadata (default: <POLICY_ID> Policy Controls)",
+        help="Output policy JSON path for Rego (default: policies/gta/json/<POLICY_ID>.json)",
     )
     return parser.parse_args()
 
 
-def extract_controls(text: str, policy_id: str) -> list[dict]:
-    """Extract deterministic, testable controls from policy text and map across frameworks."""
+def extract_oscal_context(oscal_data: dict) -> dict:
+    """Extract metadata and referenced control IDs from an OSCAL JSON document."""
+    root_key = next(iter(oscal_data.keys()), "")
+    doc = oscal_data.get(root_key, {}) if isinstance(oscal_data, dict) else {}
+    metadata = doc.get("metadata", {}) if isinstance(doc, dict) else {}
+
+    control_ids: list[str] = []
+
+    def walk(node: object) -> None:
+        if isinstance(node, dict):
+            for key, val in node.items():
+                if key in {"id", "control-id"} and isinstance(val, str) and val.strip():
+                    control_ids.append(val.strip())
+                else:
+                    walk(val)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+
+    # Walk everything except metadata so metadata UUIDs aren't mistaken for control IDs
+    body = {k: v for k, v in doc.items() if k != "metadata"} if isinstance(doc, dict) else {}
+    walk(body)
+
+    # Deduplicate while preserving order
+    unique_ids = list(dict.fromkeys(control_ids))
+
+    return {
+        "oscal_model": root_key or "unknown",
+        "oscal_title": metadata.get("title", ""),
+        "oscal_version": metadata.get("oscal-version", ""),
+        "oscal_control_ids": unique_ids,
+    }
+
+
+def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) -> list[dict]:
+    """Extract deterministic, testable controls from .md text and map across frameworks."""
     prefix = re.sub(r"[^A-Z0-9_-]+", "-", policy_id.upper()).strip("-") or "POLICY"
     controls: list[dict] = []
     seen_ids: set[str] = set()
@@ -62,7 +89,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
             seen_ids.add(ctrl["control_id"])
             controls.append(ctrl)
 
-    # 1. Restricted/prohibited PII, PHI, or regulated data without approval
+    # 1. PII / PHI / regulated data prohibition without approval
     if re.search(r"\b(pii|phi|regulated data)\b", text, re.IGNORECASE) and re.search(
         r"\b(prohibit|shall not|must not|restrict|approval)\b", text, re.IGNORECASE
     ):
@@ -71,6 +98,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
                 "control_id": f"{prefix}-CTRL-01",
                 "testable": True,
                 "modality": "prohibitive",
+                "oscal_refs": oscal_control_ids,
                 "assertion": {
                     "field": "pii_phi_regulated_data_prohibited_without_approval",
                     "operator": "equals",
@@ -100,6 +128,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
                 "control_id": f"{prefix}-CTRL-02",
                 "testable": True,
                 "modality": "mandatory",
+                "oscal_refs": oscal_control_ids,
                 "assertion": {
                     "field": "incident_reporting_window_hours",
                     "operator": "less_than_or_equal",
@@ -128,6 +157,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
                 "control_id": f"{prefix}-CTRL-03",
                 "testable": True,
                 "modality": "mandatory",
+                "oscal_refs": oscal_control_ids,
                 "assertion": {
                     "field": "human_review_and_validation_required",
                     "operator": "equals",
@@ -144,7 +174,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
             }
         )
 
-    # 4. Approved organizational credentials / prohibition on unauthorized personal accounts
+    # 4. State-issued credentials / prohibition on unauthorized personal email
     if re.search(r"\bstate-issued credentials\b", text, re.IGNORECASE) and re.search(
         r"\bpersonal email addresses\b", text, re.IGNORECASE
     ):
@@ -153,6 +183,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
                 "control_id": f"{prefix}-CTRL-04",
                 "testable": True,
                 "modality": "prohibitive",
+                "oscal_refs": oscal_control_ids,
                 "assertion": {
                     "field": "personal_email_prohibited_for_official_use",
                     "operator": "equals",
@@ -176,6 +207,7 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
                 "control_id": f"{prefix}-CTRL-05",
                 "testable": True,
                 "modality": "mandatory",
+                "oscal_refs": oscal_control_ids,
                 "assertion": {
                     "field": "audit_frequency_days",
                     "operator": "less_than_or_equal",
@@ -196,112 +228,32 @@ def extract_controls(text: str, policy_id: str) -> list[dict]:
     return controls
 
 
-def build_oscal_catalog(
-    controls: list[dict],
-    policy_title: str,
-    source_pdf: str,
-    effective_date: str,
-) -> dict:
-    """Create an OSCAL catalog JSON structure with metadata and mapped control properties."""
-    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    oscal_controls = []
-
-    for ctrl in controls:
-        props = [
-            {"name": "modality", "value": ctrl["modality"]},
-            {"name": "assertion-field", "value": ctrl["assertion"]["field"]},
-            {"name": "assertion-operator", "value": ctrl["assertion"]["operator"]},
-            {"name": "assertion-expected", "value": str(ctrl["assertion"]["expected"])},
-        ]
-        if "unit" in ctrl["assertion"]:
-            props.append({"name": "assertion-unit", "value": ctrl["assertion"]["unit"]})
-
-        for fw_name, refs in ctrl["framework_mappings"].items():
-            for ref in refs:
-                props.append(
-                    {
-                        "name": "framework-mapping",
-                        "ns": f"https://example.org/frameworks/{fw_name}",
-                        "value": ref,
-                    }
-                )
-
-        oscal_controls.append(
-            {
-                "id": ctrl["control_id"],
-                "title": f"{ctrl['control_id']} — {ctrl['assertion']['field']}",
-                "props": props,
-                "parts": [
-                    {
-                        "id": f"{ctrl['control_id']}-stmt",
-                        "name": "statement",
-                        "prose": (
-                            f"Enforce {ctrl['modality']} rule on '{ctrl['assertion']['field']}' "
-                            f"({ctrl['assertion']['operator']} {ctrl['assertion']['expected']})."
-                        ),
-                    }
-                ],
-            }
-        )
-
-    return {
-        "catalog": {
-            "uuid": str(uuid.uuid4()),
-            "metadata": {
-                "title": policy_title,
-                "last-modified": now_iso,
-                "version": "1.0.0",
-                "oscal-version": "1.1.2",
-                "props": [
-                    {"name": "source-document", "value": source_pdf},
-                    {"name": "effective-date", "value": effective_date},
-                ],
-            },
-            "controls": oscal_controls,
-        }
-    }
-
-
 def main() -> None:
     args = parse_args()
-    slug = re.sub(r"[^a-z0-9-]+", "-", args.policy_id.lower()).strip("-") or "policy"
     prefix = re.sub(r"[^A-Z0-9_-]+", "-", args.policy_id.upper()).strip("-") or "POLICY"
+    output_path = args.output or Path(f"policies/gta/json/{prefix}.json")
 
-    controls_out = args.controls_output or Path(f"policies/gta/json/{prefix}_controls_mapped.json")
-    oscal_out = args.oscal_output or Path(f"oscal/catalogs/{slug}-catalog.json")
-    policy_title = args.policy_title or f"{prefix} Policy Controls"
+    md_text = args.input.read_text(encoding="utf-8")
+    oscal_data = json.loads(args.oscal.read_text(encoding="utf-8"))
+    oscal_ctx = extract_oscal_context(oscal_data)
 
-    text = args.input.read_text(encoding="utf-8")
-    controls = extract_controls(text, args.policy_id)
-
+    controls = extract_controls(md_text, args.policy_id, oscal_ctx["oscal_control_ids"])
     if not controls:
         raise ValueError(f"No testable controls matched in {args.input}")
 
-    controls_payload = {
+    payload = {
+        "policy_id": prefix,
         "source_document": args.source_pdf,
+        "source_markdown": str(args.input).replace("\\", "/"),
+        "source_oscal": str(args.oscal).replace("\\", "/"),
         "effective_date": args.effective_date,
+        "oscal_context": oscal_ctx,
         "controls": controls,
     }
 
-    controls_out.parent.mkdir(parents=True, exist_ok=True)
-    controls_out.write_text(
-        json.dumps(controls_payload, indent=2) + "\n", encoding="utf-8"
-    )
-
-    oscal_payload = build_oscal_catalog(
-        controls=controls,
-        policy_title=policy_title,
-        source_pdf=args.source_pdf,
-        effective_date=args.effective_date,
-    )
-    oscal_out.parent.mkdir(parents=True, exist_ok=True)
-    oscal_out.write_text(
-        json.dumps(oscal_payload, indent=2) + "\n", encoding="utf-8"
-    )
-
-    print(
-        f"Generated {len(controls)} controls -> {controls_out} and OSCAL catalog -> {oscal_out}"
-    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    print(f"Compiled {len(controls)} controls from {args.input} + {args.oscal} -> {output_path}")
 
 
 if __name__ == "__main__":
