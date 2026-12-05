@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "uuid": "550e8400-e29b-41d4-a716-446655440002",
+    "metadata": {
+      "title": "UC-SUP-001 Customer Support Agent Baseline Profile",
+      "last-modified": "2026-12-04T00:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2"
+    },
+    "imports": [
+      {
+        "href": "../catalogs/gta-ai-governance-catalog.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "AI-AC-01",
+              "AI-HITL-01",
+              "AI-LOG-01",
+              "AI-EVAL-01"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "as-is": true
+    }
+  }
+}
