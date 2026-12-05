@@ -1,1 +1,95 @@
-
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/testable_controls.schema.json",
+  "title": "Testable Framework-Mapped Policy Controls",
+  "type": "object",
+  "required": ["source_document", "effective_date", "controls"],
+  "additionalProperties": false,
+  "properties": {
+    "source_document": {
+      "type": "string",
+      "minLength": 1
+    },
+    "effective_date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "control_id",
+          "testable",
+          "modality",
+          "assertion",
+          "framework_mappings"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "control_id": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_-]+$"
+          },
+          "testable": {
+            "type": "boolean",
+            "const": true
+          },
+          "modality": {
+            "type": "string",
+            "enum": ["mandatory", "prohibitive"]
+          },
+          "assertion": {
+            "type": "object",
+            "required": ["field", "operator", "expected"],
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "equals",
+                  "not_equals",
+                  "less_than_or_equal",
+                  "greater_than_or_equal",
+                  "in_list"
+                ]
+              },
+              "expected": {
+                "type": ["boolean", "number", "string", "array"]
+              },
+              "unit": {
+                "type": "string",
+                "enum": ["hours", "days", "minutes", "count", "percent"]
+              }
+            }
+          },
+          "framework_mappings": {
+            "type": "object",
+            "required": [
+              "iso_42001",
+              "iso_27001",
+              "nist_ai_rmf",
+              "nist_800_53",
+              "soc_2",
+              "govramp"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "iso_42001": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+              "iso_27001": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+              "nist_ai_rmf": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+              "nist_800_53": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+              "soc_2": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+              "govramp": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
