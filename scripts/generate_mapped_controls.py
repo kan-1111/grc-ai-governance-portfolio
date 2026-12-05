@@ -11,43 +11,49 @@ def parse_args() -> argparse.Namespace:
         description="Extract testable controls from a policy .md file and generate mapped controls + OSCAL JSON."
     )
     parser.add_argument(
+        "--policy-id",
+        required=True,
+        help="Policy identifier prefix (e.g., PS-25-001, SS-23-002)",
+    )
+    parser.add_argument(
         "--input",
         required=True,
         type=Path,
-        help="Path to policy .md file (e.g., policies/gta/md/PS-25-001.md)",
+        help="Path to extracted policy .md or .txt file",
     )
     parser.add_argument(
         "--source-pdf",
         required=True,
-        help="Source PDF filename (e.g., Generative AI Responsible Use SS-25-001.pdf)",
+        help="Source PDF filename recorded in output metadata",
     )
     parser.add_argument(
         "--effective-date",
         required=True,
-        help="Effective date in YYYY-MM-DD format (e.g., 2025-07-01)",
+        help="Effective date in YYYY-MM-DD format",
     )
     parser.add_argument(
         "--controls-output",
-        required=True,
         type=Path,
-        help="Output path for testable controls JSON (e.g., policies/gta/json/PS-25-001_controls_mapped.json)",
+        default=None,
+        help="Output path for testable controls JSON (default: policies/gta/json/<POLICY_ID>_controls_mapped.json)",
     )
     parser.add_argument(
         "--oscal-output",
         type=Path,
-        default=Path("oscal/catalogs/ps-25-001-catalog.json"),
-        help="Output path for OSCAL catalog JSON (default: oscal/catalogs/ps-25-001-catalog.json)",
+        default=None,
+        help="Output path for OSCAL catalog JSON (default: oscal/catalogs/<policy-id>-catalog.json)",
     )
     parser.add_argument(
         "--policy-title",
-        default="Generative AI Responsible Use (PS-25-001)",
-        help="Title used in OSCAL metadata",
+        default=None,
+        help="Title used in OSCAL metadata (default: <POLICY_ID> Policy Controls)",
     )
     return parser.parse_args()
 
 
-def extract_controls(text: str) -> list[dict]:
+def extract_controls(text: str, policy_id: str) -> list[dict]:
     """Extract deterministic, testable controls from policy text and map across frameworks."""
+    prefix = re.sub(r"[^A-Z0-9_-]+", "-", policy_id.upper()).strip("-") or "POLICY"
     controls: list[dict] = []
     seen_ids: set[str] = set()
 
@@ -56,17 +62,17 @@ def extract_controls(text: str) -> list[dict]:
             seen_ids.add(ctrl["control_id"])
             controls.append(ctrl)
 
-    # 1. PII / PHI / regulated data prohibition without GTA AI Office approval
+    # 1. Restricted/prohibited PII, PHI, or regulated data without approval
     if re.search(r"\b(pii|phi|regulated data)\b", text, re.IGNORECASE) and re.search(
-        r"\b(prohibit|shall not|must not|approval)\b", text, re.IGNORECASE
+        r"\b(prohibit|shall not|must not|restrict|approval)\b", text, re.IGNORECASE
     ):
         add_control(
             {
-                "control_id": "PS-25-001-CTRL-01",
+                "control_id": f"{prefix}-CTRL-01",
                 "testable": True,
                 "modality": "prohibitive",
                 "assertion": {
-                    "field": "pii_phi_regulated_data_prohibited_without_ai_office_approval",
+                    "field": "pii_phi_regulated_data_prohibited_without_approval",
                     "operator": "equals",
                     "expected": True,
                 },
@@ -81,9 +87,9 @@ def extract_controls(text: str) -> list[dict]:
             }
         )
 
-    # 2. Significant incident reporting window (e.g., within 48 hours)
+    # 2. Incident reporting SLA window (in hours)
     incident_match = re.search(
-        r"(?:significant incidents|report)[^\n.]{0,140}?(\d+)\s*hours?",
+        r"(?:significant incidents|incident|report)[^\n.]{0,140}?(\d+)\s*hours?",
         text,
         re.IGNORECASE,
     )
@@ -91,11 +97,11 @@ def extract_controls(text: str) -> list[dict]:
         hours = int(incident_match.group(1))
         add_control(
             {
-                "control_id": "PS-25-001-CTRL-02",
+                "control_id": f"{prefix}-CTRL-02",
                 "testable": True,
                 "modality": "mandatory",
                 "assertion": {
-                    "field": "significant_incident_reporting_hours_to_gta_ai_office",
+                    "field": "incident_reporting_window_hours",
                     "operator": "less_than_or_equal",
                     "expected": hours,
                     "unit": "hours",
@@ -111,11 +117,15 @@ def extract_controls(text: str) -> list[dict]:
             }
         )
 
-    # 3. Human review and validation before official use
-    if re.search(r"\b(human review|human-in-the-loop|reviewed and validated)\b", text, re.IGNORECASE):
+    # 3. Human review / oversight / validation requirement
+    if re.search(
+        r"\b(human review|human oversight|human-in-the-loop|reviewed and validated)\b",
+        text,
+        re.IGNORECASE,
+    ):
         add_control(
             {
-                "control_id": "PS-25-001-CTRL-03",
+                "control_id": f"{prefix}-CTRL-03",
                 "testable": True,
                 "modality": "mandatory",
                 "assertion": {
@@ -134,17 +144,17 @@ def extract_controls(text: str) -> list[dict]:
             }
         )
 
-    # 4. State-issued credentials required; personal email prohibited unless authorized
+    # 4. Approved organizational credentials / prohibition on unauthorized personal accounts
     if re.search(r"\bstate-issued credentials\b", text, re.IGNORECASE) and re.search(
         r"\bpersonal email addresses\b", text, re.IGNORECASE
     ):
         add_control(
             {
-                "control_id": "PS-25-001-CTRL-04",
+                "control_id": f"{prefix}-CTRL-04",
                 "testable": True,
                 "modality": "prohibitive",
                 "assertion": {
-                    "field": "personal_email_prohibited_for_state_genai_use",
+                    "field": "personal_email_prohibited_for_official_use",
                     "operator": "equals",
                     "expected": True,
                 },
@@ -159,15 +169,15 @@ def extract_controls(text: str) -> list[dict]:
             }
         )
 
-    # 5. Annual audit cadence for GenAI systems
-    if re.search(r"\bannual audits\b", text, re.IGNORECASE):
+    # 5. Annual audit cadence
+    if re.search(r"\bannual audits?\b", text, re.IGNORECASE):
         add_control(
             {
-                "control_id": "PS-25-001-CTRL-05",
+                "control_id": f"{prefix}-CTRL-05",
                 "testable": True,
                 "modality": "mandatory",
                 "assertion": {
-                    "field": "genai_audit_frequency_days",
+                    "field": "audit_frequency_days",
                     "operator": "less_than_or_equal",
                     "expected": 365,
                     "unit": "days",
@@ -254,8 +264,15 @@ def build_oscal_catalog(
 
 def main() -> None:
     args = parse_args()
+    slug = re.sub(r"[^a-z0-9-]+", "-", args.policy_id.lower()).strip("-") or "policy"
+    prefix = re.sub(r"[^A-Z0-9_-]+", "-", args.policy_id.upper()).strip("-") or "POLICY"
+
+    controls_out = args.controls_output or Path(f"policies/gta/json/{prefix}_controls_mapped.json")
+    oscal_out = args.oscal_output or Path(f"oscal/catalogs/{slug}-catalog.json")
+    policy_title = args.policy_title or f"{prefix} Policy Controls"
+
     text = args.input.read_text(encoding="utf-8")
-    controls = extract_controls(text)
+    controls = extract_controls(text, args.policy_id)
 
     if not controls:
         raise ValueError(f"No testable controls matched in {args.input}")
@@ -266,24 +283,24 @@ def main() -> None:
         "controls": controls,
     }
 
-    args.controls_output.parent.mkdir(parents=True, exist_ok=True)
-    args.controls_output.write_text(
+    controls_out.parent.mkdir(parents=True, exist_ok=True)
+    controls_out.write_text(
         json.dumps(controls_payload, indent=2) + "\n", encoding="utf-8"
     )
 
     oscal_payload = build_oscal_catalog(
         controls=controls,
-        policy_title=args.policy_title,
+        policy_title=policy_title,
         source_pdf=args.source_pdf,
         effective_date=args.effective_date,
     )
-    args.oscal_output.parent.mkdir(parents=True, exist_ok=True)
-    args.oscal_output.write_text(
+    oscal_out.parent.mkdir(parents=True, exist_ok=True)
+    oscal_out.write_text(
         json.dumps(oscal_payload, indent=2) + "\n", encoding="utf-8"
     )
 
     print(
-        f"Generated {len(controls)} controls -> {args.controls_output} and OSCAL catalog -> {args.oscal_output}"
+        f"Generated {len(controls)} controls -> {controls_out} and OSCAL catalog -> {oscal_out}"
     )
 
 
