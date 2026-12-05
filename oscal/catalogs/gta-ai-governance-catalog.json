@@ -1,0 +1,79 @@
+{
+  "catalog": {
+    "uuid": "550e8400-e29b-41d4-a716-446655440001",
+    "metadata": {
+      "title": "GTA AI Governance Control Catalog",
+      "last-modified": "2026-12-04T00:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2"
+    },
+    "groups": [
+      {
+        "id": "ai-gov",
+        "title": "AI Governance, Access, Oversight, Logging & Evaluation",
+        "controls": [
+          {
+            "id": "AI-AC-01",
+            "title": "Least Privilege and Identity Enforcement",
+            "props": [
+              { "name": "domain", "value": "access-control" },
+              { "name": "testable", "value": "true" }
+            ],
+            "parts": [
+              {
+                "id": "AI-AC-01_smt",
+                "name": "statement",
+                "prose": "Agent and operator access must enforce RBAC, MFA, and least-privilege permissions."
+              }
+            ]
+          },
+          {
+            "id": "AI-HITL-01",
+            "title": "Human-in-the-Loop Approval Boundaries",
+            "props": [
+              { "name": "domain", "value": "human-oversight" },
+              { "name": "testable", "value": "true" }
+            ],
+            "parts": [
+              {
+                "id": "AI-HITL-01_smt",
+                "name": "statement",
+                "prose": "High-impact or external actions must require explicit human approval and escalation controls."
+              }
+            ]
+          },
+          {
+            "id": "AI-LOG-01",
+            "title": "Audit Logging and Sensitive Data Protection",
+            "props": [
+              { "name": "domain", "value": "data-privacy-logging" },
+              { "name": "testable", "value": "true" }
+            ],
+            "parts": [
+              {
+                "id": "AI-LOG-01_smt",
+                "name": "statement",
+                "prose": "System prompts, tool calls, and outputs must be audit-logged with retention and PII protection."
+              }
+            ]
+          },
+          {
+            "id": "AI-EVAL-01",
+            "title": "Adversarial Testing and Drift Evaluation",
+            "props": [
+              { "name": "domain", "value": "risk-testing-evaluation" },
+              { "name": "testable", "value": "true" }
+            ],
+            "parts": [
+              {
+                "id": "AI-EVAL-01_smt",
+                "name": "statement",
+                "prose": "Models and agents must undergo red-teaming, prompt-injection testing, and drift evaluation."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
