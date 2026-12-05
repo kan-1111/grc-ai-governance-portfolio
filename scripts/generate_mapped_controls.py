@@ -12,83 +12,136 @@ from pathlib import Path
 from typing import Any
 
 
-FRAMEWORK_MAPPINGS: dict[str, list[str]] = {
-    "access-control": [
-        "ISO/IEC 27001 A.5.15 / A.5.18",
-        "ISO/IEC 42001 A.6.2 / A.9.2",
-        "NIST AI RMF GOVERN-1.2 / MANAGE-2.4",
-        "NIST SP 800-53 AC-2 / AC-6",
-        "SOC 2 CC6.1 / CC6.2",
-        "GovRAMP Moderate AC",
-    ],
-    "human-oversight": [
-        "ISO/IEC 42001 A.8.2 / A.9.3",
-        "ISO/IEC 27001 A.5.1",
-        "NIST AI RMF GOVERN-1.3 / MAP-2.3 / MANAGE-2.2",
-        "NIST SP 800-53 AC-11 / AU-10",
-        "SOC 2 CC5.2 / CC7.2",
-        "GovRAMP Moderate CA / AU",
-    ],
-    "data-privacy-logging": [
-        "ISO/IEC 27001 A.5.33 / A.5.34 / A.8.15",
-        "ISO/IEC 42001 A.7.2 / A.7.4 / A.10.2",
-        "NIST AI RMF MAP-2.3 / MEASURE-2.6 / MANAGE-4.1",
-        "NIST SP 800-53 AU-2 / AU-6 / SI-12",
-        "SOC 2 CC7.2 / CC7.3 / P3.1",
-        "GovRAMP Moderate AU / SI",
-    ],
-    "risk-testing-evaluation": [
-        "ISO/IEC 42001 A.6.1 / A.9.1 / A.9.4",
-        "ISO/IEC 27001 A.5.7 / A.8.29",
-        "NIST AI RMF MEASURE-2.5 / MEASURE-2.7 / MANAGE-1.3",
-        "NIST SP 800-53 CA-2 / RA-5 / SA-11",
-        "SOC 2 CC4.1 / CC7.1",
-        "GovRAMP Moderate CA / RA",
-    ],
-    "general-governance": [
-        "ISO/IEC 42001 A.4.1 / A.5.2",
-        "ISO/IEC 27001 A.5.1 / A.5.36",
-        "NIST AI RMF GOVERN-1.1 / GOVERN-4.1",
-        "NIST SP 800-53 PM-9 / PL-2",
-        "SOC 2 CC1.1 / CC2.1",
-        "GovRAMP Moderate PM",
-    ],
+REQUIRED_FRAMEWORKS = (
+    "iso_42001",
+    "iso_27001",
+    "nist_ai_rmf",
+    "nist_800_53",
+    "soc_2",
+    "govramp",
+)
+
+DOMAIN_FRAMEWORK_MAPS: dict[str, dict[str, list[str]]] = {
+    "access-control": {
+        "iso_42001": ["A.6.2", "A.9.2"],
+        "iso_27001": ["A.5.15", "A.5.18", "A.8.2"],
+        "nist_ai_rmf": ["GOVERN-1.2", "MANAGE-2.4"],
+        "nist_800_53": ["AC-2", "AC-3", "AC-6", "IA-2"],
+        "soc_2": ["CC6.1", "CC6.2", "CC6.3"],
+        "govramp": ["AC-2", "AC-6", "IA-2"],
+    },
+    "human-oversight": {
+        "iso_42001": ["A.8.2", "A.9.3"],
+        "iso_27001": ["A.5.1", "A.5.24"],
+        "nist_ai_rmf": ["GOVERN-1.3", "MAP-2.3", "MANAGE-2.2"],
+        "nist_800_53": ["AC-11", "AU-10", "IR-4"],
+        "soc_2": ["CC5.2", "CC7.2"],
+        "govramp": ["AC-11", "IR-4"],
+    },
+    "data-privacy-logging": {
+        "iso_42001": ["A.7.2", "A.7.4", "A.10.2"],
+        "iso_27001": ["A.5.33", "A.5.34", "A.8.12", "A.8.15"],
+        "nist_ai_rmf": ["MAP-2.3", "MEASURE-2.6", "MANAGE-4.1"],
+        "nist_800_53": ["AU-2", "AU-6", "AU-11", "SI-12"],
+        "soc_2": ["CC7.2", "CC7.3", "P3.1"],
+        "govramp": ["AU-2", "AU-6", "SI-12"],
+    },
+    "risk-testing-evaluation": {
+        "iso_42001": ["A.6.1", "A.9.1", "A.9.4"],
+        "iso_27001": ["A.5.7", "A.8.9", "A.8.29"],
+        "nist_ai_rmf": ["MEASURE-2.5", "MEASURE-2.7", "MANAGE-1.3"],
+        "nist_800_53": ["CA-2", "CA-7", "RA-5", "SA-11"],
+        "soc_2": ["CC3.2", "CC4.1", "CC7.1"],
+        "govramp": ["CA-2", "RA-5", "SA-11"],
+    },
+    "general-governance": {
+        "iso_42001": ["A.4.1", "A.5.2", "A.5.3"],
+        "iso_27001": ["A.5.1", "A.5.2", "A.5.36"],
+        "nist_ai_rmf": ["GOVERN-1.1", "GOVERN-1.4", "GOVERN-4.1"],
+        "nist_800_53": ["PM-9", "PL-2", "PS-1"],
+        "soc_2": ["CC1.1", "CC1.2", "CC2.1"],
+        "govramp": ["PM-9", "PL-2"],
+    },
 }
 
-TESTABLE_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
+DOMAIN_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
     (
         "access-control",
-        "MFA / RBAC / least privilege / authentication enforcement",
+        "access control / IAM / RBAC / MFA / least privilege",
         re.compile(
-            r"\b(mfa|multi-factor|rbac|role-based|least privilege|access control|authentication|authorization|entra|iam)\b",
+            r"\b(mfa|multi-factor|rbac|role-based|least privilege|access control|authentication|authorization|entra|iam|credential\w*|permission\w*)\b",
             re.IGNORECASE,
         ),
     ),
     (
         "human-oversight",
-        "Human-in-the-loop / approval gate / override / escalation",
+        "human oversight / HITL / approval / escalation",
         re.compile(
-            r"\b(human[- ]in[- ]the[- ]loop|hitl|human oversight|approval|escalat\w*|override|sign[- ]?off|review before)\b",
+            r"\b(human[- ]in[- ]the[- ]loop|hitl|human oversight|approval|escalat\w*|override|sign[- ]?off|human review)\b",
             re.IGNORECASE,
         ),
     ),
     (
         "data-privacy-logging",
-        "Audit logging / retention / PII / sensitive data protection",
+        "logging / audit trail / retention / PII / data protection",
         re.compile(
-            r"\b(audit log\w*|logging|log retention|pii|personally identifiable|sensitive data|redaction|anonymiz\w*|encryption)\b",
+            r"\b(audit log\w*|logging|log retention|retention|pii|personally identifiable|sensitive data|redaction|anonymiz\w*|encryption|privacy)\b",
             re.IGNORECASE,
         ),
     ),
     (
         "risk-testing-evaluation",
-        "Red-teaming / evaluation / drift / bias / incident testing",
+        "testing / evaluation / red-teaming / monitoring / incident response",
         re.compile(
-            r"\b(red[- ]team\w*|adversarial|evaluation|benchmark\w*|drift|hallucination|bias|vulnerability|incident response|test\w*)\b",
+            r"\b(red[- ]team\w*|adversarial|evaluation|benchmark\w*|drift|hallucination|bias|vulnerability|incident response|monitor\w*|test\w*|assess\w*)\b",
             re.IGNORECASE,
         ),
     ),
 ]
+
+ENFORCEABLE_VERB_RE = re.compile(
+    r"\b(must|shall|required|require|enforce\w*|prohibit\w*|verify|validate|log|audit|restrict\w*|approve|escalat\w*|monitor\w*|retain|redact|encrypt)\b",
+    re.IGNORECASE,
+)
+
+THRESHOLD_RE = re.compile(
+    r"(?<!\w)(\d+(?:\.\d+)?)\s*(%|percent|seconds?|secs?|minutes?|mins?|hours?|hrs?|days?|weeks?|months?|years?)\b",
+    re.IGNORECASE,
+)
+
+UNIT_NORMALIZATION: dict[str, str] = {
+    "%": "percent",
+    "percent": "percent",
+    "s": "seconds",
+    "sec": "seconds",
+    "secs": "seconds",
+    "second": "seconds",
+    "seconds": "seconds",
+    "m": "minutes",
+    "min": "minutes",
+    "mins": "minutes",
+    "minute": "minutes",
+    "minutes": "minutes",
+    "h": "hours",
+    "hr": "hours",
+    "hrs": "hours",
+    "hour": "hours",
+    "hours": "hours",
+    "d": "days",
+    "day": "days",
+    "days": "days",
+    "w": "weeks",
+    "week": "weeks",
+    "weeks": "weeks",
+    "mo": "months",
+    "month": "months",
+    "months": "months",
+    "y": "years",
+    "yr": "years",
+    "yrs": "years",
+    "year": "years",
+    "years": "years",
+}
 
 
 def slugify(value: str) -> str:
@@ -155,67 +208,24 @@ def detect_oscal_model_and_context(data: dict[str, Any], oscal_path: Path) -> tu
         "oscal_slug": slugify(oscal_path.stem),
     }
 
-    if "catalog" in top_keys:
-        cat = data["catalog"] if isinstance(data["catalog"], dict) else {}
-        meta = cat.get("metadata", {}) if isinstance(cat.get("metadata"), dict) else {}
-        context.update(
-            {
-                "model": "catalog",
-                "uuid": cat.get("uuid"),
-                "title": meta.get("title"),
-                "version": meta.get("version"),
-            }
-        )
-        return "catalog", context
-
-    if "profile" in top_keys:
-        prof = data["profile"] if isinstance(data["profile"], dict) else {}
-        meta = prof.get("metadata", {}) if isinstance(prof.get("metadata"), dict) else {}
-        imports = prof.get("imports", []) if isinstance(prof.get("imports"), list) else []
-        hrefs = [imp.get("href") for imp in imports if isinstance(imp, dict) and imp.get("href")]
-        context.update(
-            {
-                "model": "profile",
-                "uuid": prof.get("uuid"),
-                "title": meta.get("title"),
-                "version": meta.get("version"),
-                "import_hrefs": hrefs,
-            }
-        )
-        return "profile", context
-
-    if "system-security-plan" in top_keys:
-        ssp = data["system-security-plan"] if isinstance(data["system-security-plan"], dict) else {}
-        meta = ssp.get("metadata", {}) if isinstance(ssp.get("metadata"), dict) else {}
-        sys_id = ssp.get("system-characteristics", {}) if isinstance(ssp.get("system-characteristics"), dict) else {}
-        context.update(
-            {
-                "model": "ssp",
-                "uuid": ssp.get("uuid"),
-                "title": meta.get("title"),
-                "version": meta.get("version"),
-                "system_name": sys_id.get("system-name"),
-            }
-        )
-        return "ssp", context
-
-    if "assessment-results" in top_keys:
-        ar = data["assessment-results"] if isinstance(data["assessment-results"], dict) else {}
-        meta = ar.get("metadata", {}) if isinstance(ar.get("metadata"), dict) else {}
-        results = ar.get("results", []) if isinstance(ar.get("results"), list) else []
-        result_titles = [
-            r.get("title") for r in results if isinstance(r, dict) and r.get("title")
-        ]
-        context.update(
-            {
-                "model": "assessment-results",
-                "uuid": ar.get("uuid"),
-                "title": meta.get("title"),
-                "version": meta.get("version"),
-                "result_titles": result_titles,
-            }
-        )
-        return "assessment-results", context
+    for model_key, model_name in (
+        ("catalog", "catalog"),
+        ("profile", "profile"),
+        ("system-security-plan", "ssp"),
+        ("assessment-results", "assessment-results"),
+    ):
+        if model_key in top_keys:
+            node = data[model_key] if isinstance(data[model_key], dict) else {}
+            meta = node.get("metadata", {}) if isinstance(node.get("metadata"), dict) else {}
+            context.update(
+                {
+                    "model": model_name,
+                    "uuid": node.get("uuid"),
+                    "title": meta.get("title"),
+                    "version": meta.get("version"),
+                }
+            )
+            return model_name, context
 
     context["model"] = "unknown"
     context["top_level_keys"] = sorted(top_keys)
@@ -237,44 +247,91 @@ def extract_oscal_refs(data: Any, prefix: str = "") -> list[dict[str, str]]:
     return refs
 
 
-def extract_statements(body: str) -> list[str]:
-    statements: list[str] = []
+def extract_policy_statements(body: str) -> list[tuple[str, bool]]:
+    """Return (statement_text, is_explicit_bullet) for actual policy statements/bullets."""
+    items: list[tuple[str, bool]] = []
+    in_code_block = False
+
     for raw_line in body.splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or line.startswith("```") or line.startswith("|"):
+        stripped = raw_line.strip()
+        if stripped.startswith("```"):
+            in_code_block = not in_code_block
             continue
-        cleaned = re.sub(r"^([-*+]|\d+\.)\s+", "", line)
-        cleaned = re.sub(r"\*\*([^*]+)\*\*", r"\1", cleaned).strip()
-        if len(cleaned) >= 12:
-            statements.append(cleaned)
-    return statements
+        if in_code_block or not stripped:
+            continue
+        # Skip headings, horizontal rules, markdown tables, and pure metadata/key-value lines
+        if stripped.startswith("#") or re.fullmatch(r"[-*_]{3,}", stripped) or stripped.startswith("|"):
+            continue
+        if re.match(r"^[A-Za-z][A-Za-z0-9 _-]{1,25}:\s+\S+$", stripped) and not stripped.startswith(
+            ("-", "*", "+")
+        ):
+            continue
+
+        bullet_match = re.match(r"^(?:[-*+]|\d+\.)\s+(.+)$", stripped)
+        is_bullet = bool(bullet_match)
+        candidate = bullet_match.group(1) if bullet_match else stripped
+        cleaned = re.sub(r"\*\*([^*]+)\*\*", r"\1", candidate)
+        cleaned = re.sub(r"`([^`]+)`", r"\1", cleaned).strip()
+
+        if len(cleaned) >= 15 and (" " in cleaned):
+            items.append((cleaned, is_bullet))
+
+    return items
 
 
-def evaluate_statement(statement: str) -> tuple[bool, str, list[str], list[str]]:
-    matched_categories: list[str] = []
+def extract_assertion(statement: str) -> dict[str, Any] | None:
+    match = THRESHOLD_RE.search(statement)
+    if not match:
+        return None
+
+    raw_num, raw_unit = match.group(1), match.group(2).lower()
+    expected: int | float = float(raw_num) if "." in raw_num else int(raw_num)
+    unit = UNIT_NORMALIZATION.get(raw_unit, raw_unit)
+    return {"expected": expected, "unit": unit}
+
+
+def build_framework_map(domain: str) -> dict[str, list[str]]:
+    base = DOMAIN_FRAMEWORK_MAPS.get(domain, DOMAIN_FRAMEWORK_MAPS["general-governance"])
+    return {fw: list(base.get(fw, ["general-requirement"])) for fw in REQUIRED_FRAMEWORKS}
+
+
+def classify_statement(statement: str, is_bullet: bool) -> dict[str, Any]:
+    matched_domains: list[str] = []
     matched_reasons: list[str] = []
 
-    for category, reason, pattern in TESTABLE_PATTERNS:
+    for domain, reason, pattern in DOMAIN_PATTERNS:
         if pattern.search(statement):
-            matched_categories.append(category)
+            matched_domains.append(domain)
             matched_reasons.append(reason)
 
-    primary_category = matched_categories[0] if matched_categories else "general-governance"
-    is_testable = bool(matched_categories) and bool(
-        re.search(
-            r"\b(must|shall|required|require|enforce\w*|prohibit\w*|verify|validate|log|audit|restrict\w*|review|approve)\b",
-            statement,
-            re.IGNORECASE,
-        )
+    primary_domain = matched_domains[0] if matched_domains else "general-governance"
+    assertion = extract_assertion(statement)
+    has_enforceable_verb = bool(ENFORCEABLE_VERB_RE.search(statement))
+    has_domain_signal = bool(matched_domains)
+
+    is_testable = (has_enforceable_verb and (has_domain_signal or is_bullet or assertion is not None)) or (
+        assertion is not None and has_domain_signal
     )
 
-    frameworks = FRAMEWORK_MAPPINGS.get(primary_category, FRAMEWORK_MAPPINGS["general-governance"])
-    rationale = (
-        f"Matched heuristic signals ({'; '.join(matched_reasons)}) and mandatory requirement verb."
-        if is_testable
-        else "Informational or non-automatable prose; no mandatory testable control trigger matched."
-    )
-    return is_testable, rationale, matched_categories, frameworks
+    if is_testable:
+        rationale = (
+            f"Enforceable requirement in domain '{primary_domain}' "
+            f"({'; '.join(matched_reasons) if matched_reasons else 'structured policy bullet'})."
+        )
+    else:
+        rationale = (
+            "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; "
+            "routed to _NT artifact for manual/policy review)."
+        )
+
+    return {
+        "testable": is_testable,
+        "domain": primary_domain,
+        "domains": matched_domains or ["general-governance"],
+        "assertion": assertion,
+        "framework_mappings": build_framework_map(primary_domain),
+        "evaluation_rationale": rationale,
+    }
 
 
 def compile_pair(
@@ -285,47 +342,80 @@ def compile_pair(
     oscal_context: dict[str, Any],
     oscal_refs: list[dict[str, str]],
     effective_date: str,
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[str, Any]]:
     raw_md = md_path.read_text(encoding="utf-8-sig")
     meta, body = parse_frontmatter_and_body(raw_md, md_path)
     policy_id = meta["policy_id"]
-    statements = extract_statements(body)
+    extracted = extract_policy_statements(body)
 
-    controls: list[dict[str, Any]] = []
-    for idx, stmt in enumerate(statements, start=1):
-        is_testable, rationale, categories, frameworks = evaluate_statement(stmt)
-        controls.append(
-            {
-                "control_id": f"{policy_id}-CTL-{idx:03d}",
-                "statement": stmt,
-                "testable": is_testable,
-                "evaluation_rationale": rationale,
-                "domains": categories or ["general-governance"],
-                "framework_mappings": frameworks,
-                "effective_date": effective_date,
-            }
-        )
+    testable_controls: list[dict[str, Any]] = []
+    non_testable_items: list[dict[str, Any]] = []
 
-    testable_count = sum(1 for c in controls if c["testable"])
+    for idx, (stmt, is_bullet) in enumerate(extracted, start=1):
+        info = classify_statement(stmt, is_bullet)
+        if info["testable"]:
+            testable_controls.append(
+                {
+                    "control_id": f"{policy_id}-CTL-{idx:03d}",
+                    "statement": stmt,
+                    "testable": True,
+                    "domain": info["domain"],
+                    "domains": info["domains"],
+                    "assertion": info["assertion"],
+                    "framework_mappings": info["framework_mappings"],
+                    "evaluation_rationale": info["evaluation_rationale"],
+                    "effective_date": effective_date,
+                }
+            )
+        else:
+            non_testable_items.append(
+                {
+                    "statement_id": f"{policy_id}-NT-{idx:03d}",
+                    "statement": stmt,
+                    "testable": False,
+                    "domain": info["domain"],
+                    "domains": info["domains"],
+                    "assertion": info["assertion"],
+                    "framework_mappings": info["framework_mappings"],
+                    "rationale": info["evaluation_rationale"],
+                    "effective_date": effective_date,
+                }
+            )
 
-    return {
+    base_meta = {
         "policy_id": policy_id,
         "policy_title": meta.get("title"),
         "source_markdown": md_path.as_posix(),
         "source_oscal": oscal_path.as_posix(),
         "oscal_model": oscal_model,
         "effective_date": effective_date,
-        "summary": {
-            "total_statements": len(controls),
-            "testable_controls": testable_count,
-            "non_testable_statements": len(controls) - testable_count,
-            "oscal_reference_count": len(oscal_refs),
-        },
         "oscal_context": oscal_context,
         "oscal_refs": oscal_refs[:250],
-        "controls": controls,
-        "oscal_top_level_keys": sorted(oscal_data.keys()),
     }
+
+    testable_payload = {
+        **base_meta,
+        "summary": {
+            "total_extracted_statements": len(extracted),
+            "testable_controls": len(testable_controls),
+            "non_testable_statements": len(non_testable_items),
+            "oscal_reference_count": len(oscal_refs),
+        },
+        "controls": testable_controls,
+    }
+
+    non_testable_payload = {
+        **base_meta,
+        "summary": {
+            "total_extracted_statements": len(extracted),
+            "testable_controls": len(testable_controls),
+            "non_testable_statements": len(non_testable_items),
+            "oscal_reference_count": len(oscal_refs),
+        },
+        "non_testable_controls": non_testable_items,
+    }
+
+    return testable_payload, non_testable_payload
 
 
 def collect_files(target_path: Path, extensions: tuple[str, ...]) -> list[Path]:
@@ -333,15 +423,14 @@ def collect_files(target_path: Path, extensions: tuple[str, ...]) -> list[Path]:
         raise FileNotFoundError(f"Required input path does not exist: '{target_path}'")
     if target_path.is_file():
         return [target_path]
-    files = sorted(
+    return sorted(
         p for p in target_path.rglob("*") if p.is_file() and p.suffix.lower() in extensions
     )
-    return files
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Compile Markdown policies and OSCAL JSON files into flat control JSON records."
+        description="Compile Markdown policies and OSCAL JSON files into testable and _NT control JSON records."
     )
     parser.add_argument(
         "--md-dir",
@@ -365,7 +454,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--output-dir",
         type=Path,
         default=Path("policies/gta/json"),
-        help="Output directory for compiled flat JSON files (default: policies/gta/json)",
+        help="Output directory for compiled JSON files (default: policies/gta/json)",
     )
     return parser.parse_args(argv)
 
@@ -400,8 +489,10 @@ def main(argv: list[str] | None = None) -> int:
 
         for oscal_path, oscal_data, oscal_model, oscal_context, oscal_refs in parsed_oscal:
             oscal_slug = slugify(oscal_path.stem)
-            out_file = args.output_dir / f"{policy_id}__{oscal_slug}.json"
-            payload = compile_pair(
+            testable_file = args.output_dir / f"{policy_id}__{oscal_slug}.json"
+            nt_file = args.output_dir / f"{policy_id}__{oscal_slug}_NT.json"
+
+            testable_payload, nt_payload = compile_pair(
                 md_path=md_path,
                 oscal_path=oscal_path,
                 oscal_data=oscal_data,
@@ -410,14 +501,22 @@ def main(argv: list[str] | None = None) -> int:
                 oscal_refs=oscal_refs,
                 effective_date=args.effective_date,
             )
-            out_file.write_text(
-                json.dumps(payload, indent=2, sort_keys=False) + "\n",
+
+            testable_file.write_text(
+                json.dumps(testable_payload, indent=2, sort_keys=False) + "\n",
                 encoding="utf-8",
             )
-            written_count += 1
-            print(f"Wrote {out_file.as_posix()} ({len(payload['controls'])} statements)")
+            nt_file.write_text(
+                json.dumps(nt_payload, indent=2, sort_keys=False) + "\n",
+                encoding="utf-8",
+            )
+            written_count += 2
+            print(
+                f"Wrote {testable_file.as_posix()} ({len(testable_payload['controls'])} testable) "
+                f"and {nt_file.as_posix()} ({len(nt_payload['non_testable_controls'])} non-testable)"
+            )
 
-    print(f"Compiled {written_count} policy/OSCAL JSON artifact(s) into '{args.output_dir.as_posix()}'.")
+    print(f"Compiled {written_count} JSON artifact(s) into '{args.output_dir.as_posix()}'.")
     return 0
 
 
