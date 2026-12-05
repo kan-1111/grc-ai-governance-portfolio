@@ -6,24 +6,24 @@ import re
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Compile testable policy JSON for Rego from .md file(s) and an OSCAL JSON file."
+        description="Compile testable policy JSON files for Rego from .md file(s) and OSCAL JSON file(s)."
     )
     parser.add_argument(
         "--md-dir",
         type=Path,
         default=None,
-        help="Directory containing .md files to process one after another",
+        help="Directory containing .md policy files to process one after another",
     )
     parser.add_argument(
-        "--recursive",
+        "--md-recursive",
         action="store_true",
-        help="Search subdirectories under --md-dir when using --md-dir",
+        help="Search subdirectories under --md-dir for *.md",
     )
     parser.add_argument(
         "--input",
         type=Path,
         default=None,
-        help="Single .md file path (alternative to --md-dir)",
+        help="Single policy .md file path (alternative to --md-dir)",
     )
     parser.add_argument(
         "--policy-id",
@@ -32,9 +32,21 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--oscal",
-        required=True,
         type=Path,
-        help="Path to an OSCAL JSON file (catalog, profile, system-security-plan, or assessment-results)",
+        default=None,
+        help="Single OSCAL JSON file path",
+    )
+    parser.add_argument(
+        "--oscal-dir",
+        type=Path,
+        default=None,
+        help="Directory containing OSCAL JSON files to run across (e.g., oscal)",
+    )
+    parser.add_argument(
+        "--oscal-recursive",
+        action="store_true",
+        default=True,
+        help="Search subdirectories under --oscal-dir for *.json (default: True)",
     )
     parser.add_argument(
         "--source-pdf",
@@ -50,20 +62,25 @@ def parse_args() -> argparse.Namespace:
         "--output-dir",
         type=Path,
         default=Path("policies/gta/json"),
-        help="Destination directory for generated .json files",
+        help="Base destination directory for generated .json files (default: policies/gta/json)",
     )
     parser.add_argument(
         "--output",
         type=Path,
         default=None,
-        help="Exact output .json path when using --input (overrides --output-dir)",
+        help="Exact output .json path when running a single .md against a single OSCAL file",
     )
     return parser.parse_args()
 
 
-def normalize_policy_id(raw_id: str) -> str:
+def normalize_id(raw_id: str) -> str:
     cleaned = re.sub(r"[^A-Z0-9_-]+", "-", raw_id.upper()).strip("-")
     return cleaned or "POLICY"
+
+
+def slugify_stem(raw_stem: str) -> str:
+    slug = re.sub(r"[^a-z0-9-]+", "-", raw_stem.lower()).strip("-")
+    return slug or "oscal-doc"
 
 
 def extract_oscal_context(oscal_data: dict) -> dict:
@@ -99,7 +116,7 @@ def extract_oscal_context(oscal_data: dict) -> dict:
 
 def extract_controls(text: str, policy_id: str, oscal_ids: list[str]) -> list[dict]:
     """Extract deterministic, testable controls from .md text and map across frameworks."""
-    prefix = normalize_policy_id(policy_id)
+    prefix = normalize_id(policy_id)
     controls: list[dict] = []
     seen_ids: set[str] = set()
 
@@ -242,11 +259,11 @@ def extract_controls(text: str, policy_id: str, oscal_ids: list[str]) -> list[di
     return controls
 
 
-def discover_md_files(md_dir: Path, recursive: bool) -> list[Path]:
-    if not md_dir.is_dir():
-        raise FileNotFoundError(f"Markdown directory not found: {md_dir}")
-    pattern = "**/*.md" if recursive else "*.md"
-    return sorted(p for p in md_dir.glob(pattern) if p.is_file())
+def discover_files(directory: Path, pattern: str, recursive: bool) -> list[Path]:
+    if not directory.is_dir():
+        raise FileNotFoundError(f"Directory not found: {directory}")
+    glob_pattern = f"**/{pattern}" if recursive else pattern
+    return sorted(p for p in directory.glob(glob_pattern) if p.is_file())
 
 
 def main() -> None:
@@ -254,49 +271,68 @@ def main() -> None:
 
     if bool(args.md_dir) == bool(args.input):
         raise ValueError("Provide either --md-dir or --input, not both.")
+    if bool(args.oscal_dir) == bool(args.oscal):
+        raise ValueError("Provide either --oscal-dir or --oscal, not both.")
 
-    oscal_data = json.loads(args.oscal.read_text(encoding="utf-8"))
-    oscal_ctx = extract_oscal_context(oscal_data)
-
-    md_files = (
-        discover_md_files(args.md_dir, args.recursive)
-        if args.md_dir
-        else [args.input]
+    md_files = discover_files(args.md_dir, "*.md", args.md_recursive) if args.md_dir else [args.input]
+    oscal_files = (
+        discover_files(args.oscal_dir, "*.json", args.oscal_recursive)
+        if args.oscal_dir
+        else [args.oscal]
     )
+
     if not md_files:
         raise ValueError(f"No .md files found in {args.md_dir}")
+    if not oscal_files:
+        raise ValueError(f"No .json OSCAL files found in {args.oscal_dir}")
 
-    if not args.output:
-        args.output_dir.mkdir(parents=True, exist_ok=True)
+    total_runs = len(md_files) * len(oscal_files)
+    if args.output and total_runs > 1:
+        raise ValueError("--output can only be used when running a single .md against a single OSCAL file.")
 
-    for idx, md_path in enumerate(md_files, start=1):
-        if not md_path.is_file():
-            raise FileNotFoundError(f"Markdown file not found: {md_path}")
+    run_idx = 0
+    for oscal_path in oscal_files:
+        if not oscal_path.is_file():
+            raise FileNotFoundError(f"OSCAL file not found: {oscal_path}")
+        oscal_data = json.loads(oscal_path.read_text(encoding="utf-8"))
+        oscal_ctx = extract_oscal_context(oscal_data)
+        oscal_slug = slugify_stem(oscal_path.stem)
 
-        policy_id = normalize_policy_id(
-            args.policy_id if (args.input and args.policy_id) else md_path.stem
-        )
-        source_pdf = args.source_pdf or f"{md_path.stem}.pdf"
-        out_file = args.output if args.input and args.output else (args.output_dir / f"{policy_id}.json")
+        for md_path in md_files:
+            run_idx += 1
+            if not md_path.is_file():
+                raise FileNotFoundError(f"Markdown file not found: {md_path}")
 
-        md_text = md_path.read_text(encoding="utf-8")
-        controls = extract_controls(md_text, policy_id, oscal_ctx["oscal_referenced_ids"])
-        if not controls:
-            raise ValueError(f"No testable controls matched in {md_path}")
+            policy_id = normalize_id(
+                args.policy_id if (args.input and args.policy_id) else md_path.stem
+            )
+            source_pdf = args.source_pdf or f"{md_path.stem}.pdf"
 
-        payload = {
-            "policy_id": policy_id,
-            "source_document": source_pdf,
-            "source_markdown": str(md_path).replace("\\", "/"),
-            "source_oscal": str(args.oscal).replace("\\", "/"),
-            "effective_date": args.effective_date,
-            "oscal_context": oscal_ctx,
-            "controls": controls,
-        }
+            if args.output:
+                out_file = args.output
+            elif len(oscal_files) == 1:
+                out_file = args.output_dir / f"{policy_id}.json"
+            else:
+                out_file = args.output_dir / oscal_slug / f"{policy_id}__{oscal_slug}.json"
 
-        out_file.parent.mkdir(parents=True, exist_ok=True)
-        out_file.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-        print(f"[{idx}/{len(md_files)}] {md_path} + {args.oscal} -> {out_file} ({len(controls)} controls)")
+            md_text = md_path.read_text(encoding="utf-8")
+            controls = extract_controls(md_text, policy_id, oscal_ctx["oscal_referenced_ids"])
+            if not controls:
+                raise ValueError(f"No testable controls matched in {md_path}")
+
+            payload = {
+                "policy_id": policy_id,
+                "source_document": source_pdf,
+                "source_markdown": str(md_path).replace("\\", "/"),
+                "source_oscal": str(oscal_path).replace("\\", "/"),
+                "effective_date": args.effective_date,
+                "oscal_context": oscal_ctx,
+                "controls": controls,
+            }
+
+            out_file.parent.mkdir(parents=True, exist_ok=True)
+            out_file.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+            print(f"[{run_idx}/{total_runs}] {md_path.name} + {oscal_path.name} -> {out_file}")
 
 
 if __name__ == "__main__":
