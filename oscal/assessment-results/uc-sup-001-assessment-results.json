@@ -1,0 +1,36 @@
+{
+  "assessment-results": {
+    "uuid": "550e8400-e29b-41d4-a716-446655440004",
+    "metadata": {
+      "title": "Assessment Results - UC-SUP-001 Support Agent",
+      "last-modified": "2026-12-04T00:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2"
+    },
+    "import-ssp": {
+      "href": "../ssp/uc-sup-001-ssp.json"
+    },
+    "results": [
+      {
+        "uuid": "550e8400-e29b-41d4-a716-446655440201",
+        "title": "Baseline Governance & Adversarial Evaluation Run",
+        "description": "Automated and manual verification of UC-SUP-001 controls.",
+        "start": "2026-12-04T00:00:00Z",
+        "findings": [
+          {
+            "uuid": "550e8400-e29b-41d4-a716-446655440301",
+            "title": "Access and Approval Controls Verified",
+            "description": "RBAC, HITL gates, audit logging, and evaluation checks passed baseline verification.",
+            "target": {
+              "type": "statement-id",
+              "target-id": "AI-HITL-01_smt",
+              "status": {
+                "state": "satisfied"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
