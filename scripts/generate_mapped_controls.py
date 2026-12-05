@@ -62,7 +62,7 @@ def parse_args() -> argparse.Namespace:
         "--output-dir",
         type=Path,
         default=Path("policies/gta/json"),
-        help="Base destination directory for generated .json files (default: policies/gta/json)",
+        help="Destination directory for generated .json files (default: policies/gta/json)",
     )
     parser.add_argument(
         "--output",
@@ -290,7 +290,9 @@ def main() -> None:
     if args.output and total_runs > 1:
         raise ValueError("--output can only be used when running a single .md against a single OSCAL file.")
 
+    args.output_dir.mkdir(parents=True, exist_ok=True)
     run_idx = 0
+
     for oscal_path in oscal_files:
         if not oscal_path.is_file():
             raise FileNotFoundError(f"OSCAL file not found: {oscal_path}")
@@ -313,7 +315,7 @@ def main() -> None:
             elif len(oscal_files) == 1:
                 out_file = args.output_dir / f"{policy_id}.json"
             else:
-                out_file = args.output_dir / oscal_slug / f"{policy_id}__{oscal_slug}.json"
+                out_file = args.output_dir / f"{policy_id}__{oscal_slug}.json"
 
             md_text = md_path.read_text(encoding="utf-8")
             controls = extract_controls(md_text, policy_id, oscal_ctx["oscal_referenced_ids"])
