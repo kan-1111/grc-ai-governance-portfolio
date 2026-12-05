@@ -16,12 +16,19 @@ DEFAULT_REGO = Path("rego/testable_controls_check.rego")
 DEFAULT_NAMESPACE = "testable.controls"
 DEFAULT_STAMP = "20261205T211105Z"
 
-# Matches control IDs such as GS-23-001-CTL-012 or AI-AC-01
 CTRL_ID_PATTERN = re.compile(r"\b[A-Z][A-Z0-9]*(?:-[A-Z0-9]+){1,}\b")
+
+FRAMEWORK_LABELS = {
+    "iso_42001": "ISO/IEC 42001",
+    "iso_27001": "ISO/IEC 27001",
+    "nist_ai_rmf": "NIST AI RMF",
+    "nist_800_53": "NIST SP 800-53",
+    "soc_2": "SOC 2",
+    "govramp": "GovRAMP",
+}
 
 
 def find_target_files(json_dir: Path, stamp: str | None, include_all: bool) -> list[Path]:
-    """Return sorted non-_NT JSON files matching the stamp or directory."""
     if not json_dir.exists():
         print(f"Error: JSON directory not found: {json_dir}", file=sys.stderr)
         sys.exit(1)
@@ -43,7 +50,6 @@ def find_target_files(json_dir: Path, stamp: str | None, include_all: bool) -> l
 def evaluate_conftest(
     files: list[Path], rego_path: Path, namespace: str
 ) -> tuple[dict[str, set[str]], set[str]]:
-    """Run conftest with JSON output and collect failed control IDs per file."""
     if shutil.which("conftest") is None:
         print("Error: 'conftest' was not found in PATH.", file=sys.stderr)
         sys.exit(1)
@@ -98,16 +104,60 @@ def evaluate_conftest(
 
 
 def format_statement(ctrl: dict) -> str:
-    """Combine control name/title and extracted statement prose safely for Markdown."""
     name = str(ctrl.get("title") or ctrl.get("control_name") or "").strip()
     stmt = str(ctrl.get("statement") or ctrl.get("prose") or "").strip()
-
     if name and stmt and not stmt.lower().startswith(name.lower()):
         combined = f"{name}: {stmt}"
     else:
         combined = stmt or name
-
     return combined.replace("|", "\\|")
+
+
+def _flatten_values(val: object) -> list[str]:
+    if val is None:
+        return []
+    if isinstance(val, list):
+        out: list[str] = []
+        for item in val:
+            out.extend(_flatten_values(item))
+        return out
+    if isinstance(val, dict):
+        out = []
+        for k, v in val.items():
+            flattened = _flatten_values(v)
+            if flattened:
+                out.append(f"{k}: {', '.join(flattened)}")
+        return out
+    text = str(val).strip()
+    return [text] if text else []
+
+
+def extract_frameworks_and_clauses(ctrl: dict) -> tuple[str, str]:
+    """Return (frameworks_cell, clauses_cell) as single-column strings per control."""
+    raw_map = (
+        ctrl.get("frameworks")
+        or ctrl.get("framework_mappings")
+        or ctrl.get("mappings")
+        or {}
+    )
+    if not isinstance(raw_map, dict) or not raw_map:
+        return "—", "—"
+
+    fw_names: list[str] = []
+    clause_entries: list[str] = []
+
+    for fw_key, clauses in raw_map.items():
+        label = FRAMEWORK_LABELS.get(fw_key, fw_key)
+        fw_names.append(label)
+
+        items = _flatten_values(clauses)
+        if items:
+            formatted = ", ".join(f"`{x}`" for x in items)
+            clause_entries.append(f"**{label}:** {formatted}")
+
+    fw_cell = ", ".join(f"`{name}`" for name in fw_names) if fw_names else "—"
+    clauses_cell = "<br>".join(clause_entries) if clause_entries else "—"
+    return fw_cell, clauses_cell
 
 
 def build_report(
@@ -115,10 +165,9 @@ def build_report(
     failed_by_file: dict[str, set[str]],
     whole_file_failed: set[str],
 ) -> tuple[str, int, int]:
-    """Build the Markdown table and return (markdown_text, pass_count, fail_count)."""
     lines = [
-        "| Policy Description | Control Name & Statement Extracted from .md | Control ID | Domain | Effective Date | Rego Status |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| Policy Description | Control Name & Statement Extracted from .md | Control ID | Domain | Effective Date | Framework | Clauses | Rego Status |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
 
     pass_count = 0
@@ -147,6 +196,7 @@ def build_report(
             statement_col = format_statement(ctrl)
             domain = str(ctrl.get("domain", "")).strip()
             eff_date = str(ctrl.get("effective_date") or default_date).strip()
+            fw_col, clauses_col = extract_frameworks_and_clauses(ctrl)
 
             is_fail = file_failed or (ctrl_id in failed_ids)
             status = "FAIL" if is_fail else "PASS"
@@ -156,7 +206,7 @@ def build_report(
                 pass_count += 1
 
             lines.append(
-                f"| `{policy_desc}` | {statement_col} | `{ctrl_id}` | `{domain}` | `{eff_date}` | **{status}** |"
+                f"| `{policy_desc}` | {statement_col} | `{ctrl_id}` | `{domain}` | `{eff_date}` | {fw_col} | {clauses_col} | **{status}** |"
             )
 
     return "\n".join(lines), pass_count, fail_count
@@ -166,17 +216,13 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Evaluate testable policy JSONs with Conftest and output a Markdown report."
     )
-    parser.add_argument("--json-dir", type=Path, default=DEFAULT_JSON_DIR, help="Directory with compiled JSONs")
-    parser.add_argument("--rego", type=Path, default=DEFAULT_REGO, help="Path to Rego policy file")
-    parser.add_argument("--namespace", default=DEFAULT_NAMESPACE, help="Rego namespace to evaluate")
-    parser.add_argument("--stamp", default=DEFAULT_STAMP, help="Timestamp suffix filter (e.g. 20261205T211105Z)")
-    parser.add_argument("--all", action="store_true", help="Evaluate all non-_NT JSON files in --json-dir")
-    parser.add_argument("--out", type=Path, help="Optional path to write the Markdown table")
-    parser.add_argument(
-        "--fail-on-violation",
-        action="store_true",
-        help="Exit with code 1 if any testable control fails Rego validation",
-    )
+    parser.add_argument("--json-dir", type=Path, default=DEFAULT_JSON_DIR)
+    parser.add_argument("--rego", type=Path, default=DEFAULT_REGO)
+    parser.add_argument("--namespace", default=DEFAULT_NAMESPACE)
+    parser.add_argument("--stamp", default=DEFAULT_STAMP)
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--fail-on-violation", action="store_true")
     return parser.parse_args()
 
 
