@@ -20,6 +20,8 @@ jobs:
 
       - name: Compile policy JSON from Markdown and OSCAL
         run: |
+          echo "OSCAL JSON files under oscal/:"
+          find oscal -type f -name "*.json" -ls | sort -k 11
           python scripts/generate_mapped_controls.py \
             --md-dir policies/gta/md \
             --oscal-dir oscal \
