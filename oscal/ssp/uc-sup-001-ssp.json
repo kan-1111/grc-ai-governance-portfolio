@@ -1,0 +1,57 @@
+{
+  "system-security-plan": {
+    "uuid": "550e8400-e29b-41d4-a716-446655440003",
+    "metadata": {
+      "title": "System Security Plan - UC-SUP-001 Support Agent",
+      "last-modified": "2026-12-04T00:00:00Z",
+      "version": "1.0.0",
+      "oscal-version": "1.1.2"
+    },
+    "import-profile": {
+      "href": "../profiles/uc-sup-001-profile.json"
+    },
+    "system-characteristics": {
+      "system-name": "UC-SUP-001 Customer Support Agent",
+      "description": "Governed AI support agent operating within defined approval and logging boundaries.",
+      "security-sensitivity-level": "moderate",
+      "system-information": {
+        "information-types": [
+          {
+            "title": "Customer Support Tickets and Governance Telemetry",
+            "categorizations": [
+              {
+                "system": "https://doi.org/10.6028/NIST.SP.800-60v2r1",
+                "information-type-ids": ["C.2.8.1"]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "control-implementation": {
+      "description": "Implemented controls mapped to UC-SUP-001.",
+      "implemented-requirements": [
+        {
+          "uuid": "550e8400-e29b-41d4-a716-446655440101",
+          "control-id": "AI-AC-01",
+          "description": "Enforces role-based access and scoped service credentials."
+        },
+        {
+          "uuid": "550e8400-e29b-41d4-a716-446655440102",
+          "control-id": "AI-HITL-01",
+          "description": "Requires human approval before executing high-risk or external state changes."
+        },
+        {
+          "uuid": "550e8400-e29b-41d4-a716-446655440103",
+          "control-id": "AI-LOG-01",
+          "description": "Captures immutable audit logs and redacts sensitive fields."
+        },
+        {
+          "uuid": "550e8400-e29b-41d4-a716-446655440104",
+          "control-id": "AI-EVAL-01",
+          "description": "Validates prompt-injection resilience and regression benchmarks prior to release."
+        }
+      ]
+    }
+  }
+}
