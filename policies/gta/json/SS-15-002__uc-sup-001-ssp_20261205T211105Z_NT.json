@@ -1,0 +1,1571 @@
+{
+  "policy_id": "SS-15-002",
+  "policy_title": "Datalocationandaccess Ss 15 002",
+  "source_markdown": "policies/gta/md/DataLocationandAccess_SS-15-002.md",
+  "source_oscal": "oscal/ssp/uc-sup-001-ssp.json",
+  "oscal_model": "ssp",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/ssp/uc-sup-001-ssp.json",
+    "oscal_slug": "uc-sup-001-ssp",
+    "model": "ssp",
+    "uuid": "550e8400-e29b-41d4-a716-446655440003",
+    "title": "System Security Plan - UC-SUP-001 Support Agent",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "system-security-plan.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440003"
+    },
+    {
+      "field": "system-security-plan.import-profile.href",
+      "value": "../profiles/uc-sup-001-profile.json"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440101"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].control-id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440102"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].control-id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440103"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].control-id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440104"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].control-id",
+      "value": "AI-EVAL-01"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 35,
+    "testable_controls": 0,
+    "non_testable_statements": 35,
+    "oscal_reference_count": 10
+  },
+  "non_testable_controls": [
+    {
+      "statement_id": "SS-15-002-NT-001",
+      "statement": "Data Location and Access (SS-15-002)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-002",
+      "statement": "Topics:  clouddata storage locationprocurement",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-003",
+      "statement": "Title: SS-15-002.02 Data Location and Access",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-004",
+      "statement": "When a data storage facility is not located in the United States (US), there is an increased risk that the data stored offshore will be subject to the sovereign control of the country where the data is located. Offshore data storage can occur in several ways as follows:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-005",
+      "statement": "A cloud service provider, such as one who provides Software as a Service (SaaS) applications, stores State data on servers in another country.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-006",
+      "statement": "A third-party service provider, a contractor that hosts an application utilized by State employees via network links, uses a data center in another country or uses a US data center but uses storage in another country.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-007",
+      "statement": "A Cloud or third-party service provider uses facilities in another country for disaster recovery, capacity management or other purposes.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-008",
+      "statement": "There are significant risks to offshore data storage as follows:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-009",
+      "statement": "The physical location of data is often critical in determining which sovereign nation controls that data.   There is no international standard that governs the question of data sovereignty.  Rather, disputes about the control of data are resolved on a case-by-case basis, often depending upon geography and/or economic factors.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-010",
+      "statement": "Government authorities, courts, administrative bodies where a server is located may have more access or different access to State data than one expects in the United States.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-011",
+      "statement": "The potential for the exploitation of an insider threat increases whenever non-American staff has access to American data. Local cybersecurity capabilities of the hosting country and its internet service providers may be weaker than they are here in the United States.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-012",
+      "statement": "In general, principles of good governance and caution require the State of Georgia to control its own destiny.  Third-party hosted applications and cloud based services might utilize servers located anywhere in the world unless restricted by the State\u2019s contract with the service provider.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-013",
+      "statement": "This standard requires all State data to be stored only on servers within the United States in order to reduce the jurisdictional and security concerns that attend offshore data storage.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-014",
+      "statement": "Scope and Authority",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-015",
+      "statement": "O.C.G.A 50-25-4(a)(8), State Government, Georgia Technology, General Powers",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-016",
+      "statement": "O.C.G.A 50-25-4(a)(20), State Government, Georgia Technology, General Powers",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-017",
+      "statement": "PM-04-001, Information Technology Policies, Standards and Guidelines",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-018",
+      "statement": "PS-08-005, Enterprise Information Security Policy",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-019",
+      "statement": "Terms and Definitions",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-020",
+      "statement": "Storage: technology consisting of computer components and recording media used to retain digital data.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-021",
+      "statement": "Data Center: data center outside of the enterprise operational environment is a facility used for State approved processing and/or storage of State data, regardless of the data center\u2019s ownership.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-022",
+      "statement": "When using contracted cloud services, a State agency must include appropriate contract language to retain data ownership and ensure appropriate measures of confidentiality, integrity and availability. This becomes more critical as the data\u2019s security categorization increases.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-023",
+      "statement": "All State data must be processed, stored, transmitted and disposed of onshore (within the jurisdiction of the United States).",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-024",
+      "statement": "State agency systems and data will not be accessible from outside the US. Any offshore access requires and approved exemption request from the GTA Office of Information Security and must be documented in the system security plans of such systems, with a description of any compensating controls and a business justification. This includes systems and data utilized by State employees operated by cloud providers.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-025",
+      "statement": "Agency services which are active upon the effective date of this standard which process, store, transmit or dispose of data offshore shall be brought into compliance with this standard at the earliest date of 1) the next renewal of the service\u2019s agreement or 2) two years from the effective date of this standard.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-026",
+      "statement": "State Policy PS-08-024 and State Standard SS-08-040 require the use of cryptographic controls when dictated by security objectives, risks of compromise or exposure, due to policy, statutory or regulatory requirements, or when other compensating controls are insufficient to meet required security levels. Agencies are directed to SS-08-040 for full requirements. SS-08-040 applies to cloud hosted processing, State entity locally operated applications and applications in operation in the enterprise operational environment.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-027",
+      "statement": "Related Enterprise Policies, Standards, and Guidelines",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-028",
+      "statement": "Outsourced Facilities Management PS-08-019",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-029",
+      "statement": "Use of Cryptography, PS-08-024",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-030",
+      "statement": "Data Categorization \u2013 Impact Level SS-08-014",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-031",
+      "statement": "Computer Operations Center Security SS-08-016",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-032",
+      "statement": "Secure Remote Access SS-08-038",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-033",
+      "statement": "Cryptographic Controls, SS-08-040",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-034",
+      "statement": "Outsourced IT Services and Third-party Interconnections SS-08-044",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-15-002-NT-035",
+      "statement": "Teleworking and Remote Access, International SS-22-001",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "policy_id": "SS-15-002",
+  "policy_title": "Datalocationandaccess Ss 15 002",
+  "source_markdown": "policies/gta/md/DataLocationandAccess_SS-15-002.md",
+  "source_oscal": "oscal/catalogs/gta-ai-governance-catalog.json",
+  "oscal_model": "catalog",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/catalogs/gta-ai-governance-catalog.json",
+    "oscal_slug": "gta-ai-governance-catalog",
+    "model": "catalog",
+    "uuid": "550e8400-e29b-41d4-a716-446655440001",
+    "title": "GTA AI Governance Control Catalog",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "catalog.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    {
+      "field": "catalog.groups[0].id",
+      "value": "ai-gov"
+    },
+    {
+      "field": "catalog.groups[0].controls[0].id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[0].parts[0].id",
+      "value": "AI-AC-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[1].id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[1].parts[0].id",
+      "value": "AI-HITL-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[2].id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[2].parts[0].id",
+      "value": "AI-LOG-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[3].id",
+      "value": "AI-EVAL-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[3].parts[0].id",
+      "value": "AI-EVAL-01_smt"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 35,
+    "testable_controls": 0,
+    "non_testable_statements": 35,
+    "oscal_reference_count": 10
+  },
+  "controls": []
+}

@@ -1,0 +1,65 @@
+{
+  "policy_id": "SS-15-002",
+  "policy_title": "Datalocationandaccess Ss 15 002",
+  "source_markdown": "policies/gta/md/DataLocationandAccess_SS-15-002.md",
+  "source_oscal": "oscal/ssp/uc-sup-001-ssp.json",
+  "oscal_model": "ssp",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/ssp/uc-sup-001-ssp.json",
+    "oscal_slug": "uc-sup-001-ssp",
+    "model": "ssp",
+    "uuid": "550e8400-e29b-41d4-a716-446655440003",
+    "title": "System Security Plan - UC-SUP-001 Support Agent",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "system-security-plan.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440003"
+    },
+    {
+      "field": "system-security-plan.import-profile.href",
+      "value": "../profiles/uc-sup-001-profile.json"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440101"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].control-id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440102"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].control-id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440103"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].control-id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440104"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].control-id",
+      "value": "AI-EVAL-01"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 35,
+    "testable_controls": 0,
+    "non_testable_statements": 35,
+    "oscal_reference_count": 10
+  },
+  "controls": []
+}

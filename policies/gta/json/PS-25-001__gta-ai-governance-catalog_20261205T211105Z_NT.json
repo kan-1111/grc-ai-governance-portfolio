@@ -1,0 +1,5648 @@
+{
+  "policy_id": "PS-25-001",
+  "policy_title": "Genaipolicy",
+  "source_markdown": "policies/gta/md/GenAIPolicy.md",
+  "source_oscal": "oscal/catalogs/gta-ai-governance-catalog.json",
+  "oscal_model": "catalog",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/catalogs/gta-ai-governance-catalog.json",
+    "oscal_slug": "gta-ai-governance-catalog",
+    "model": "catalog",
+    "uuid": "550e8400-e29b-41d4-a716-446655440001",
+    "title": "GTA AI Governance Control Catalog",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "catalog.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    {
+      "field": "catalog.groups[0].id",
+      "value": "ai-gov"
+    },
+    {
+      "field": "catalog.groups[0].controls[0].id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[0].parts[0].id",
+      "value": "AI-AC-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[1].id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[1].parts[0].id",
+      "value": "AI-HITL-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[2].id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[2].parts[0].id",
+      "value": "AI-LOG-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[3].id",
+      "value": "AI-EVAL-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[3].parts[0].id",
+      "value": "AI-EVAL-01_smt"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 141,
+    "testable_controls": 12,
+    "non_testable_statements": 129,
+    "oscal_reference_count": 10
+  },
+  "non_testable_controls": [
+    {
+      "statement_id": "PS-25-001-NT-001",
+      "statement": "Georgia Technology Authority",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-002",
+      "statement": "Generative AI Responsible Use",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-003",
+      "statement": "Effective Date:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-004",
+      "statement": "Establishes a framework for responsible experimentation and learning while maintaining appropriate risk management",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-005",
+      "statement": "This policy establishes a comprehensive framework for the responsible use, development, procurement, and governance of Generative Artificial Intelligence (GenAI) technologies within the State of Georgia's executive branch agencies. It aligns with state values, legal obligations, and national and international best practices to ensure GenAI adoption is ethical, transparent, secure, and beneficial to the public.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-006",
+      "statement": "SCOPE and AUTHORITY",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-007",
+      "statement": "O.C.G.A 50-25-4(a)(8) \u2013 State Government, Georgia Technology, General Powers",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-008",
+      "statement": "O.C.G.A 50-25-4(a)(20) - State Government, Georgia Technology, General Powers",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-009",
+      "statement": "PM-04-001 \u2013 Information Technology Policies, Standards and Guidelines",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-010",
+      "statement": "PS-08-005 \u2013 Enterprise Information Security Policy",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-011",
+      "statement": "TERMS AND DEFINITIONS",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-012",
+      "statement": "Artificial Intelligence - machine-based system that can, for a given set of human-defined objectives, make predictions, recommendations or decisions influencing real or virtual environments.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-013",
+      "statement": "Agency \u2013 means every state department, agency, board, bureau, commission, and authority but shall not include any agency within the judicial or legislative branch of state government, the Georgia Department of Defense, departments headed by elected constitutional officers of the state, or the University System of Georgia and shall also not include any authority statutorily required to effectuate the provisions of Part 4 of Article 9 of Title 11.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-014",
+      "statement": "Qualified Personnel: any subject-matter focused state employee who would otherwise have been responsible for the content in the absence of the AI tool.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-015",
+      "statement": "Generative AI (GenAI) - tools or systems used to create models that can generate",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-016",
+      "statement": "new and original content, such as images, music, or text, based on patterns and examples from existing data.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-017",
+      "statement": "AI System - any software, tool, or platform that uses AI methodologies to perform tasks or generate outputs.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-018",
+      "statement": "AI Model - component of an information system that implements AI technology and uses computational, statistical, or machine-learning techniques to produce outputs from a given set of inputs.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-019",
+      "statement": "Foundation Model - large-scale AI model pre-trained on broad datasets and adapted for downstream tasks.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-020",
+      "statement": "High-Risk Use Case: any GenAI implementation with potential impact on legal rights, access to benefits, public safety, or public trust.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-021",
+      "statement": "The following requirements apply to all GenAI systems and services used within the State of Georgia\u2019s executive branch agencies. State government employees shall follow this standard when using commercial GenAI solutions such as OpenAI's ChatGPT, Google's Gemini, Anthropic's Claude, or Microsoft's Copilot.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-022",
+      "statement": "Individual agencies retain discretion to purchase premium versions through standard procurement processes.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-023",
+      "statement": "Agencies shall implement additional restrictions based on their specific needs, but should first consult with the Georgia Technology Authority (GTA).",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-024",
+      "statement": "Human Review and Validation",
+      "testable": false,
+      "domain": "human-oversight",
+      "domains": [
+        "human-oversight"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.8.2",
+          "A.9.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.24"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.3",
+          "MAP-2.3",
+          "MANAGE-2.2"
+        ],
+        "nist_800_53": [
+          "AC-11",
+          "AU-10",
+          "IR-4"
+        ],
+        "soc_2": [
+          "CC5.2",
+          "CC7.2"
+        ],
+        "govramp": [
+          "AC-11",
+          "IR-4"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-026",
+      "statement": "1.2 Disclosure and Attribution",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-027",
+      "statement": "Any content generated or assisted by GenAI shall be clearly labeled to ensure transparency and maintain public trust. Agencies must use standardized attribution formats that include:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-028",
+      "statement": "\u2022 Name of the GenAI tool used",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-029",
+      "statement": "\u2022 Summary of the prompt or task",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-030",
+      "statement": "\u2022 Identity of the staff who reviewed or edited the content",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-031",
+      "statement": "Example: \"This policy brief was generated using [GenAI Tool] and reviewed by [Employee Name].\"",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-032",
+      "statement": "1.3 Data Privacy and Confidentiality",
+      "testable": false,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-035",
+      "statement": "\u2022 Application of data minimization practices to avoid the inclusion of unnecessary sensitive information.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-036",
+      "statement": "\u2022 Adherence to encryption and access control requirements consistent with all applicable enterprise security policies and standards.",
+      "testable": false,
+      "domain": "access-control",
+      "domains": [
+        "access-control",
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.2",
+          "A.9.2"
+        ],
+        "iso_27001": [
+          "A.5.15",
+          "A.5.18",
+          "A.8.2"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.2",
+          "MANAGE-2.4"
+        ],
+        "nist_800_53": [
+          "AC-2",
+          "AC-3",
+          "AC-6",
+          "IA-2"
+        ],
+        "soc_2": [
+          "CC6.1",
+          "CC6.2",
+          "CC6.3"
+        ],
+        "govramp": [
+          "AC-2",
+          "AC-6",
+          "IA-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-037",
+      "statement": "1.4 Approved Use of State Credentials",
+      "testable": false,
+      "domain": "access-control",
+      "domains": [
+        "access-control"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.2",
+          "A.9.2"
+        ],
+        "iso_27001": [
+          "A.5.15",
+          "A.5.18",
+          "A.8.2"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.2",
+          "MANAGE-2.4"
+        ],
+        "nist_800_53": [
+          "AC-2",
+          "AC-3",
+          "AC-6",
+          "IA-2"
+        ],
+        "soc_2": [
+          "CC6.1",
+          "CC6.2",
+          "CC6.3"
+        ],
+        "govramp": [
+          "AC-2",
+          "AC-6",
+          "IA-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-039",
+      "statement": "1.5 Procurement and Third-Party Vendor Compliance",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-040",
+      "statement": "Any procurement of GenAI products or services must:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-041",
+      "statement": "\u2022 Be approved in advance by the Georgia Technology Authority (GTA) by completing the review form at https://ai.georgia.gov/ai-application-and-tool-request-form",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-042",
+      "statement": "\u2022 Comply with GTA\u2019s IT security, privacy, and accessibility standards",
+      "testable": false,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-043",
+      "statement": "\u2022 Include provisions for auditability, explainability, model documentation, data retention, and intellectual property rights in contracts",
+      "testable": false,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-044",
+      "statement": "Agencies must consult with the GTA Office of Artificial Intelligence before entering into any contractual agreement involving GenAI features or integrations.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-045",
+      "statement": "1.6 GenAI System Inventory and Reporting",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-047",
+      "statement": "1.7 Records Management and Public Access Compliance",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-049",
+      "statement": "Ensure proper classification and storage of GenAI outputs.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-050",
+      "statement": "\u2022 Retain audit trails of prompts, responses, and reviews",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-051",
+      "statement": "\u2022 Prepare for potential public disclosure of GenAI-related records",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-052",
+      "statement": "Failure to follow these requirements may result in revocation of tool access and additional oversight actions by GTA.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-053",
+      "statement": "GenAI Pilot and Sandbox Environment",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-054",
+      "statement": "The Georgia Technology Authority (GTA)\u2019s Horizons Innovation Lab will establish and maintain a secure and collaborative Generative AI (GenAI) Sandbox environment. This environment is designed to support agencies in responsibly exploring, testing, and validating GenAI use cases before broader implementation. The Sandbox will ensure early-stage projects align with Georgia\u2019s standards for security, ethics, and performance.",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-055",
+      "statement": "2.1 Purpose of the Sandbox",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-056",
+      "statement": "The GenAI Sandbox provides a controlled environment for:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-057",
+      "statement": "\u2022 Testing and experimentation with GenAI tools and platforms",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-058",
+      "statement": "\u2022 Evaluating risk, utility, bias, and operational effectiveness",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-059",
+      "statement": "\u2022 Enabling cross-agency collaboration and knowledge sharing",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-060",
+      "statement": "\u2022 Piloting innovative solutions that can enhance public service delivery",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-061",
+      "statement": "2.2 Participation Requirements",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-062",
+      "statement": "To participate in the Horizons Innovation Lab, agencies shall:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-063",
+      "statement": "\u2022 Submit a brief project proposal outlining goals, target outcomes, and potential risks via the online form at https://ai.georgia.gov/innovation-lab/how-do-i-submit-project-innovation-lab )",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-064",
+      "statement": "\u2022 Identify responsible personnel for oversight and evaluation",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-065",
+      "statement": "\u2022 Agree to abide by sandbox-specific rules for data usage, model testing, and reporting",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-066",
+      "statement": "2.3 Security and Oversight",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-068",
+      "statement": "\u2022 Be vetted for security risks by GTA Office of Information Security or the agency\u2019s Information Security Officer",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-069",
+      "statement": "\u2022 Operate using non-sensitive, non-PII datasets unless otherwise approved",
+      "testable": false,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-070",
+      "statement": "\u2022 Include red-teaming or prompt testing protocols to identify vulnerabilities or unsafe behaviors",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-071",
+      "statement": "GTA will oversee the Sandbox and may audit processes, tools, and results to ensure compliance with statewide GenAI standards.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-072",
+      "statement": "2.4 Documentation and Knowledge Sharing",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-073",
+      "statement": "Agencies participating in the Sandbox shall:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-074",
+      "statement": "\u2022 Maintain a record of prompts, outputs, evaluation methods, and lessons learned",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-075",
+      "statement": "\u2022 Share a post-pilot summary report with GTA outlining findings, challenges, and recommendations",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-076",
+      "statement": "\u2022 Contribute to a knowledge base that will support future implementations across the state",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-077",
+      "statement": "2.5 Advancement and Scaling",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-079",
+      "statement": "\u2022 Review Sandbox reports and risk assessments",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-080",
+      "statement": "\u2022 Provide guidance for procurement, integration, and scaling",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-081",
+      "statement": "\u2022 Include successful pilots in the statewide GenAI Catalog",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-082",
+      "statement": "3.0 Common Gen AI Use Cases",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-083",
+      "statement": "The following table provides a non-exhaustive list of common Generative AI (GenAI) use cases observed across public sector environments. Each example is accompanied by guidance on acceptable and prohibited behaviors, using a traffic light color-coding system (Green = Approved, Yellow = Caution, Red = Prohibited).",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-084",
+      "statement": "These examples are intended to help agencies interpret and apply this Standard in day-to-day operations. Agencies should conduct their own risk assessments and consult with the Georgia Technology Authority (GTA) Office of Artificial Intelligence for novel, high-risk, or ambiguous use cases not represented here.",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-085",
+      "statement": "Drafting internal summaries",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-086",
+      "statement": "Use GenAI to summarize meeting notes or internal memos with attribution.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-087",
+      "statement": "Use GenAI-generated summaries only after review by staff.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-088",
+      "statement": "Do not share unreviewed summaries as official records or public communications.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-089",
+      "statement": "Public-facing communications",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-090",
+      "statement": "Use GenAI to draft first-pass content, reviewed and edited by staff.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-091",
+      "statement": "Deploy public chatbots with GenAI only after bias/safety review.",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-092",
+      "statement": "Do not allow GenAI to autonomously publish content to websites, emails, or social media.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-093",
+      "statement": "Coding & software development",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-094",
+      "statement": "Use GenAI for code suggestions, bug spotting, documentation.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-096",
+      "statement": "Do not deploy unreviewed GenAI-generated code to production systems.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-097",
+      "statement": "Data analysis & reports",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-098",
+      "statement": "Use GenAI to visualize trends or automate draft insights from open data.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-099",
+      "statement": "Cross-validate with source data and check for misinterpretation.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-100",
+      "statement": "Don\u2019t use GenAI to analyze or process personally identifiable or regulated data.",
+      "testable": false,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-101",
+      "statement": "Policy drafting support",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-102",
+      "statement": "Use GenAI to brainstorm policy language or summarize research.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-103",
+      "statement": "Review all content for tone, bias, and policy implications before sharing.",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-104",
+      "statement": "Do not use GenAI to make legal, disciplinary, or eligibility decisions.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-105",
+      "statement": "Education & training tools",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-106",
+      "statement": "Use GenAI to create quiz questions, flashcards, or explainers for internal use.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-107",
+      "statement": "Vet any public-facing content for bias and misinformation.",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-108",
+      "statement": "Do not use GenAI to assess employee performance or give personalized advice.",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-109",
+      "statement": "Constituent service chatbots",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-110",
+      "statement": "Use GenAI to support FAQ responses clearly marked as AI-generated.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-112",
+      "statement": "Don\u2019t allow GenAI chatbots to answer legal, medical, or emergency questions.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-113",
+      "statement": "Image/audio/video generation",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-114",
+      "statement": "Use for creative brainstorming, mockups, training materials (with proper attribution).",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-115",
+      "statement": "Clearly disclose synthetic content when used in public contexts.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-116",
+      "statement": "Do not use GenAI to create deepfakes, impersonations, or sensitive likenesses.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-117",
+      "statement": "Translation and accessibility",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-118",
+      "statement": "Use GenAI to provide draft translations or captioning to improve access.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-119",
+      "statement": "Confirm with human review, especially for formal or legal documents.",
+      "testable": false,
+      "domain": "human-oversight",
+      "domains": [
+        "human-oversight"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.8.2",
+          "A.9.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.24"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.3",
+          "MAP-2.3",
+          "MANAGE-2.2"
+        ],
+        "nist_800_53": [
+          "AC-11",
+          "AU-10",
+          "IR-4"
+        ],
+        "soc_2": [
+          "CC5.2",
+          "CC7.2"
+        ],
+        "govramp": [
+          "AC-11",
+          "IR-4"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-120",
+      "statement": "Do not rely on GenAI alone for accessibility compliance or legal document translations.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-121",
+      "statement": "Legal and regulatory analysis",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-122",
+      "statement": "Use GenAI to organize and summarize non-sensitive legal text for research.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-123",
+      "statement": "Use with legal staff oversight only.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-124",
+      "statement": "Do not use GenAI to provide legal advice or determine compliance status.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-125",
+      "statement": "Conditional Approval for specific use cases of GenAI tools can be requested via ai.georgia.gov or email ai@gta.georgia.gov.",
+      "testable": false,
+      "domain": "human-oversight",
+      "domains": [
+        "human-oversight"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.8.2",
+          "A.9.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.24"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.3",
+          "MAP-2.3",
+          "MANAGE-2.2"
+        ],
+        "nist_800_53": [
+          "AC-11",
+          "AU-10",
+          "IR-4"
+        ],
+        "soc_2": [
+          "CC5.2",
+          "CC7.2"
+        ],
+        "govramp": [
+          "AC-11",
+          "IR-4"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-127",
+      "statement": "Agencies shall conduct annual audits of GenAI systems to review:",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-128",
+      "statement": "\u2022 Accuracy and performance",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-129",
+      "statement": "\u2022 Bias and impact analysis",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-130",
+      "statement": "\u2022 System vulnerabilities",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-132",
+      "statement": "RELATED ENTERPRISE POLICIES, STANDARDS AND GUIDELINES",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-133",
+      "statement": "Enterprise Artificial Responsible Use (PS-23-001)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-134",
+      "statement": "Generative AI Responsible Use Guidelines (GS-25-001)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-135",
+      "statement": "Artificial Intelligence Responsible Use Guidelines (GS-23-001)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-136",
+      "statement": "Artificial Intelligence Responsible Use (SS-23-002)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-137",
+      "statement": "Data Security - Electronic Records (SS-08-003)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-138",
+      "statement": "Reliance on Electronic Records PS-08-007",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-139",
+      "statement": "GTA Artificial Intelligence Program Webpage - https://ai.georgia.gov",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-140",
+      "statement": "Guiding Principles -",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "PS-25-001-NT-141",
+      "statement": "Artificial Intelligence Glossary -",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "policy_id": "PS-08-005",
+  "policy_title": "Enterpriseinformationsecuritypolicy Ps 08 005",
+  "source_markdown": "policies/gta/md/EnterpriseInformationSecurityPolicy_PS-08-005.md",
+  "source_oscal": "oscal/profiles/uc-sup-001-profile.json",
+  "oscal_model": "profile",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/profiles/uc-sup-001-profile.json",
+    "oscal_slug": "uc-sup-001-profile",
+    "model": "profile",
+    "uuid": "550e8400-e29b-41d4-a716-446655440002",
+    "title": "UC-SUP-001 Customer Support Agent Baseline Profile",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "profile.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440002"
+    },
+    {
+      "field": "profile.imports[0].href",
+      "value": "../catalogs/gta-ai-governance-catalog.json"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 61,
+    "testable_controls": 1,
+    "non_testable_statements": 60,
+    "oscal_reference_count": 2
+  },
+  "controls": [
+    {
+      "control_id": "PS-08-005-CTL-036",
+      "statement": "GTA shall establish the roles and responsibilities for key information security roles within the state of Georgia Information Security Program and conduct periodic reviews of Enterprise policies, standards, and guidelines to assess their effectiveness and relevance. GTA OIS will issue updates as necessary or establish policies, standards, and guidelines to maintain governance effectiveness.",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "policy_id": "PS-23-001",
+  "policy_title": "Enterpriseairesponsibleuseps 23 001",
+  "source_markdown": "policies/gta/md/EnterpriseAIResponsibleUsePS-23-001.md",
+  "source_oscal": "oscal/profiles/uc-sup-001-profile.json",
+  "oscal_model": "profile",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/profiles/uc-sup-001-profile.json",
+    "oscal_slug": "uc-sup-001-profile",
+    "model": "profile",
+    "uuid": "550e8400-e29b-41d4-a716-446655440002",
+    "title": "UC-SUP-001 Customer Support Agent Baseline Profile",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "profile.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440002"
+    },
+    {
+      "field": "profile.imports[0].href",
+      "value": "../catalogs/gta-ai-governance-catalog.json"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 16,
+    "testable_controls": 0,
+    "non_testable_statements": 16,
+    "oscal_reference_count": 2
+  },
+  "controls": []
+}

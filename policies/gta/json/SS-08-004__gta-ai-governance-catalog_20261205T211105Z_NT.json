@@ -1,0 +1,933 @@
+{
+  "policy_id": "SS-08-004",
+  "policy_title": "Irreporting Ss 08 004",
+  "source_markdown": "policies/gta/md/IRReporting_SS-08-004.md",
+  "source_oscal": "oscal/catalogs/gta-ai-governance-catalog.json",
+  "oscal_model": "catalog",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/catalogs/gta-ai-governance-catalog.json",
+    "oscal_slug": "gta-ai-governance-catalog",
+    "model": "catalog",
+    "uuid": "550e8400-e29b-41d4-a716-446655440001",
+    "title": "GTA AI Governance Control Catalog",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "catalog.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440001"
+    },
+    {
+      "field": "catalog.groups[0].id",
+      "value": "ai-gov"
+    },
+    {
+      "field": "catalog.groups[0].controls[0].id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[0].parts[0].id",
+      "value": "AI-AC-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[1].id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[1].parts[0].id",
+      "value": "AI-HITL-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[2].id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[2].parts[0].id",
+      "value": "AI-LOG-01_smt"
+    },
+    {
+      "field": "catalog.groups[0].controls[3].id",
+      "value": "AI-EVAL-01"
+    },
+    {
+      "field": "catalog.groups[0].controls[3].parts[0].id",
+      "value": "AI-EVAL-01_smt"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 24,
+    "testable_controls": 4,
+    "non_testable_statements": 20,
+    "oscal_reference_count": 10
+  },
+  "non_testable_controls": [
+    {
+      "statement_id": "SS-08-004-NT-001",
+      "statement": "Incident Response and Reporting (SS-08-004)",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-002",
+      "statement": "Topics:  GTA reviewincident",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-003",
+      "statement": "Title: SS-08-004 Incident Response and Reporting",
+      "testable": false,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-005",
+      "statement": "Scope and Authority",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-006",
+      "statement": "O.C.G.A 50-25-4(a)(9), State Government, Georgia Technology, General Powers",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-007",
+      "statement": "O.C.G.A 50-25-4(a)(20), State Government, Georgia Technology, General Powers",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-008",
+      "statement": "PM-04-001, Information Technology Policies, Standards and Guidelines",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-009",
+      "statement": "PS-08-005, Enterprise Information Security Policy",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-010",
+      "statement": "Terms and Definitions",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-011",
+      "statement": "Incident Management: process of detecting, mitigating, and analyzing threats or violations of security policies and limiting their effect.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-012",
+      "statement": "Computer Security Incident: violation (breach) or imminent threat of violation of computer security policies, acceptable use policies, or standard computer security practices which may include, but are not limited to: widespread infections from viruses, worms, Trojan horses or other malicious code; unauthorized use of computer accounts and computer systems; technology, intentional or inadvertent disclosure or modification of sensitive/critical data or infrastructure; intentional disruption of critical system functionality; intentional or inadvertent penetration of firewall; compromise of any server, including Web server defacement; exploitation of other weaknesses; child pornography; attempts to obtain information to commit fraud or otherwise prevent critical operations or cause danger to state or national security; and violations of the State security policies or standards that threaten or compromise the security objectives of the State\u2019s data, technology or communications systems.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-013",
+      "statement": "Events of Interest: questionable or suspicious activities that could threaten the security objectives for critical or sensitive data or infrastructure. They may or may not have criminal implications.",
+      "testable": false,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-017",
+      "statement": "Agencies must have a designated incident management point of contact.",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-018",
+      "statement": "Related Enterprise Policies, Standards, and Guidelines",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-019",
+      "statement": "Malicious Code Incident Prevention (SS-08-033)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-020",
+      "statement": "Computer Security Incident Management (PS-08-004)",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-021",
+      "statement": "NIST SP 800-61, Computer Security Incident Handling Guide",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-022",
+      "statement": "NIST SP 800-83, Guide to Malware Incident Prevention and Handling",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-023",
+      "statement": "NIST SP 800-28, Guidelines on Active Content and Mobile Code",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "statement_id": "SS-08-004-NT-024",
+      "statement": "NIST SP 800-19, Mobile Agent Security",
+      "testable": false,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "rationale": "Non-testable policy statement (descriptive, scoping, or non-verifiable prose; routed to _NT artifact for manual/policy review).",
+      "effective_date": "2025-07-01"
+    }
+  ]
+}

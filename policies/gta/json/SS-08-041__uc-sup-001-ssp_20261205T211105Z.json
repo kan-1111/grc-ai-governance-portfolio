@@ -1,0 +1,203 @@
+{
+  "policy_id": "SS-08-041",
+  "policy_title": "Riskmanagementframework Ss 08 041",
+  "source_markdown": "policies/gta/md/RiskManagementFramework_SS-08-041.md",
+  "source_oscal": "oscal/ssp/uc-sup-001-ssp.json",
+  "oscal_model": "ssp",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/ssp/uc-sup-001-ssp.json",
+    "oscal_slug": "uc-sup-001-ssp",
+    "model": "ssp",
+    "uuid": "550e8400-e29b-41d4-a716-446655440003",
+    "title": "System Security Plan - UC-SUP-001 Support Agent",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "system-security-plan.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440003"
+    },
+    {
+      "field": "system-security-plan.import-profile.href",
+      "value": "../profiles/uc-sup-001-profile.json"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440101"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].control-id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440102"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].control-id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440103"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].control-id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440104"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].control-id",
+      "value": "AI-EVAL-01"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 55,
+    "testable_controls": 3,
+    "non_testable_statements": 52,
+    "oscal_reference_count": 10
+  },
+  "controls": [
+    {
+      "control_id": "SS-08-041-CTL-020",
+      "statement": "A competent risk assessment team who must have the expertise to apply the risk assessment methodology to a specific site and system, identify mission risks, and provide cost-effective safeguards that meet the needs of the organization",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "SS-08-041-CTL-040",
+      "statement": "Step 8: Controls Monitoring",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "SS-08-041-CTL-041",
+      "statement": "Continually monitor and assess selected security controls in the information system including documenting changes to the system, conducting security impact analyses of the associated changes, and reporting the security status of the system to appropriate organizational officials on a regular basis. (NIST SP 800-53A Rev. 5 Assessing Security and Privacy Controls in Information Systems and Organizations (https://csrc.nist.gov/publications/detail/sp/800-53a/rev-5/final)",
+      "testable": true,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging",
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'data-privacy-logging' (logging / audit trail / retention / PII / data protection; testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    }
+  ]
+}

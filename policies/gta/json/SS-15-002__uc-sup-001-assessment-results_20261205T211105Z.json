@@ -1,0 +1,41 @@
+{
+  "policy_id": "SS-15-002",
+  "policy_title": "Datalocationandaccess Ss 15 002",
+  "source_markdown": "policies/gta/md/DataLocationandAccess_SS-15-002.md",
+  "source_oscal": "oscal/assessment-results/uc-sup-001-assessment-results.json",
+  "oscal_model": "assessment-results",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/assessment-results/uc-sup-001-assessment-results.json",
+    "oscal_slug": "uc-sup-001-assessment-results",
+    "model": "assessment-results",
+    "uuid": "550e8400-e29b-41d4-a716-446655440004",
+    "title": "Assessment Results - UC-SUP-001 Support Agent",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "assessment-results.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440004"
+    },
+    {
+      "field": "assessment-results.import-ssp.href",
+      "value": "../ssp/uc-sup-001-ssp.json"
+    },
+    {
+      "field": "assessment-results.results[0].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440201"
+    },
+    {
+      "field": "assessment-results.results[0].findings[0].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440301"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 35,
+    "testable_controls": 0,
+    "non_testable_statements": 35,
+    "oscal_reference_count": 4
+  },
+  "controls": []
+}
