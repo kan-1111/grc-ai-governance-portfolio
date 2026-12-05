@@ -1,0 +1,596 @@
+{
+  "policy_id": "PS-25-001",
+  "policy_title": "Genaipolicy",
+  "source_markdown": "policies/gta/md/GenAIPolicy.md",
+  "source_oscal": "oscal/ssp/uc-sup-001-ssp.json",
+  "oscal_model": "ssp",
+  "effective_date": "2025-07-01",
+  "oscal_context": {
+    "oscal_file": "oscal/ssp/uc-sup-001-ssp.json",
+    "oscal_slug": "uc-sup-001-ssp",
+    "model": "ssp",
+    "uuid": "550e8400-e29b-41d4-a716-446655440003",
+    "title": "System Security Plan - UC-SUP-001 Support Agent",
+    "version": "1.0.0"
+  },
+  "oscal_refs": [
+    {
+      "field": "system-security-plan.uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440003"
+    },
+    {
+      "field": "system-security-plan.import-profile.href",
+      "value": "../profiles/uc-sup-001-profile.json"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440101"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[0].control-id",
+      "value": "AI-AC-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440102"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[1].control-id",
+      "value": "AI-HITL-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440103"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[2].control-id",
+      "value": "AI-LOG-01"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].uuid",
+      "value": "550e8400-e29b-41d4-a716-446655440104"
+    },
+    {
+      "field": "system-security-plan.control-implementation.implemented-requirements[3].control-id",
+      "value": "AI-EVAL-01"
+    }
+  ],
+  "summary": {
+    "total_extracted_statements": 141,
+    "testable_controls": 12,
+    "non_testable_statements": 129,
+    "oscal_reference_count": 10
+  },
+  "controls": [
+    {
+      "control_id": "PS-25-001-CTL-025",
+      "statement": "All GenAI-generated content\u2014whether text, code, summaries, or other media\u2014shall be reviewed and validated by qualified personnel before being used in any official capacity. Agencies shall implement human-in-the-loop (HITL) review workflows, especially for moderate- and high-risk use cases. The purpose of these reviews is to detect inaccuracies, biases, or inappropriate content and to ensure alignment with state policy and objectives.",
+      "testable": true,
+      "domain": "human-oversight",
+      "domains": [
+        "human-oversight"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.8.2",
+          "A.9.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.24"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.3",
+          "MAP-2.3",
+          "MANAGE-2.2"
+        ],
+        "nist_800_53": [
+          "AC-11",
+          "AU-10",
+          "IR-4"
+        ],
+        "soc_2": [
+          "CC5.2",
+          "CC7.2"
+        ],
+        "govramp": [
+          "AC-11",
+          "IR-4"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'human-oversight' (human oversight / HITL / approval / escalation).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-033",
+      "statement": "Before using any GenAI system, agencies shall assess whether the tool stores, processes, or accesses sensitive data. The following safeguards shall be observed:",
+      "testable": true,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging",
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'data-privacy-logging' (logging / audit trail / retention / PII / data protection; testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-034",
+      "statement": "\u2022 Personally identifiable information (PII), protected health information (PHI), or other regulated data shall not be used as inputs to GenAI tools unless formally approved by the GTA\u2019s Office of Artificial Intelligence.",
+      "testable": true,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'data-privacy-logging' (logging / audit trail / retention / PII / data protection).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-038",
+      "statement": "All agency personnel shall use state-issued credentials (email and authentication accounts) when signing up for or using GenAI tools for state business. The use of personal email addresses for such access is prohibited unless specifically authorized by the agency\u2019s technology leadership.",
+      "testable": true,
+      "domain": "access-control",
+      "domains": [
+        "access-control"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.2",
+          "A.9.2"
+        ],
+        "iso_27001": [
+          "A.5.15",
+          "A.5.18",
+          "A.8.2"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.2",
+          "MANAGE-2.4"
+        ],
+        "nist_800_53": [
+          "AC-2",
+          "AC-3",
+          "AC-6",
+          "IA-2"
+        ],
+        "soc_2": [
+          "CC6.1",
+          "CC6.2",
+          "CC6.3"
+        ],
+        "govramp": [
+          "AC-2",
+          "AC-6",
+          "IA-2"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'access-control' (access control / IAM / RBAC / MFA / least privilege).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-046",
+      "statement": "All agencies shall maintain and report via the agency\u2019s annual STARR report, a current inventory of GenAI systems and applications used or planned within their operations. This includes tools in development, active pilots, or production environments. GTA will consolidate these reports into a statewide GenAI catalog to promote transparency and inform risk assessments.",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-048",
+      "statement": "GenAI-generated content used in official communications or policy-making may be subject to Georgia\u2019s records retention schedules and open records laws. Agencies shall:",
+      "testable": true,
+      "domain": "data-privacy-logging",
+      "domains": [
+        "data-privacy-logging"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.7.2",
+          "A.7.4",
+          "A.10.2"
+        ],
+        "iso_27001": [
+          "A.5.33",
+          "A.5.34",
+          "A.8.12",
+          "A.8.15"
+        ],
+        "nist_ai_rmf": [
+          "MAP-2.3",
+          "MEASURE-2.6",
+          "MANAGE-4.1"
+        ],
+        "nist_800_53": [
+          "AU-2",
+          "AU-6",
+          "AU-11",
+          "SI-12"
+        ],
+        "soc_2": [
+          "CC7.2",
+          "CC7.3",
+          "P3.1"
+        ],
+        "govramp": [
+          "AU-2",
+          "AU-6",
+          "SI-12"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'data-privacy-logging' (logging / audit trail / retention / PII / data protection).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-067",
+      "statement": "All tools tested in the Sandbox shall:",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-078",
+      "statement": "Following successful sandbox evaluation, agencies shall seek approval to transition GenAI projects into pilot or production phases. At which GTA will:",
+      "testable": true,
+      "domain": "human-oversight",
+      "domains": [
+        "human-oversight",
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.8.2",
+          "A.9.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.24"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.3",
+          "MAP-2.3",
+          "MANAGE-2.2"
+        ],
+        "nist_800_53": [
+          "AC-11",
+          "AU-10",
+          "IR-4"
+        ],
+        "soc_2": [
+          "CC5.2",
+          "CC7.2"
+        ],
+        "govramp": [
+          "AC-11",
+          "IR-4"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'human-oversight' (human oversight / HITL / approval / escalation; testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-095",
+      "statement": "Use in sandbox/test environments and validate security of outputs.",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-111",
+      "statement": "Provide escalation path to human assistance and monitor performance.",
+      "testable": true,
+      "domain": "human-oversight",
+      "domains": [
+        "human-oversight",
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.8.2",
+          "A.9.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.24"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.3",
+          "MAP-2.3",
+          "MANAGE-2.2"
+        ],
+        "nist_800_53": [
+          "AC-11",
+          "AU-10",
+          "IR-4"
+        ],
+        "soc_2": [
+          "CC5.2",
+          "CC7.2"
+        ],
+        "govramp": [
+          "AC-11",
+          "IR-4"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'human-oversight' (human oversight / HITL / approval / escalation; testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-126",
+      "statement": "4.0 Monitoring and Audit",
+      "testable": true,
+      "domain": "risk-testing-evaluation",
+      "domains": [
+        "risk-testing-evaluation"
+      ],
+      "assertion": null,
+      "framework_mappings": {
+        "iso_42001": [
+          "A.6.1",
+          "A.9.1",
+          "A.9.4"
+        ],
+        "iso_27001": [
+          "A.5.7",
+          "A.8.9",
+          "A.8.29"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE-2.5",
+          "MEASURE-2.7",
+          "MANAGE-1.3"
+        ],
+        "nist_800_53": [
+          "CA-2",
+          "CA-7",
+          "RA-5",
+          "SA-11"
+        ],
+        "soc_2": [
+          "CC3.2",
+          "CC4.1",
+          "CC7.1"
+        ],
+        "govramp": [
+          "CA-2",
+          "RA-5",
+          "SA-11"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'risk-testing-evaluation' (testing / evaluation / red-teaming / monitoring / incident response).",
+      "effective_date": "2025-07-01"
+    },
+    {
+      "control_id": "PS-25-001-CTL-131",
+      "statement": "Agencies shall report significant incidents involving GenAI to the GTA Office of AI within 48 hours.",
+      "testable": true,
+      "domain": "general-governance",
+      "domains": [
+        "general-governance"
+      ],
+      "assertion": {
+        "expected": 48,
+        "unit": "hours"
+      },
+      "framework_mappings": {
+        "iso_42001": [
+          "A.4.1",
+          "A.5.2",
+          "A.5.3"
+        ],
+        "iso_27001": [
+          "A.5.1",
+          "A.5.2",
+          "A.5.36"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN-1.1",
+          "GOVERN-1.4",
+          "GOVERN-4.1"
+        ],
+        "nist_800_53": [
+          "PM-9",
+          "PL-2",
+          "PS-1"
+        ],
+        "soc_2": [
+          "CC1.1",
+          "CC1.2",
+          "CC2.1"
+        ],
+        "govramp": [
+          "PM-9",
+          "PL-2"
+        ]
+      },
+      "evaluation_rationale": "Enforceable requirement in domain 'general-governance' (structured policy bullet).",
+      "effective_date": "2025-07-01"
+    }
+  ]
+}
