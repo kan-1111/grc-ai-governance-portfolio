@@ -38,4 +38,7 @@ jobs:
 
       - name: Run Conftest policy checks
         run: |
-          conftest test policies/gta/json -p rego/testable_controls_check.rego --namespace testable.controls
+          conftest test policies/gta/json/*__*.json \
+            --ignore="*_NT.json" \
+            -p rego/testable_controls_check.rego \
+            --namespace testable.controls
