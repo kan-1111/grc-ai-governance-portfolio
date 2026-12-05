@@ -6,29 +6,40 @@ import re
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Compile testable policy JSON for Rego from a policy .md file and an OSCAL JSON file."
+        description="Compile testable policy JSON for Rego from .md file(s) and an OSCAL JSON file."
     )
     parser.add_argument(
-        "--policy-id",
-        required=True,
-        help="Policy identifier (e.g., PS-25-001, SS-23-002)",
+        "--md-dir",
+        type=Path,
+        default=None,
+        help="Directory containing .md files to process one after another",
+    )
+    parser.add_argument(
+        "--recursive",
+        action="store_true",
+        help="Search subdirectories under --md-dir when using --md-dir",
     )
     parser.add_argument(
         "--input",
-        required=True,
         type=Path,
-        help="Path to policy .md file",
+        default=None,
+        help="Single .md file path (alternative to --md-dir)",
+    )
+    parser.add_argument(
+        "--policy-id",
+        default=None,
+        help="Policy ID when using --input (defaults to <input stem>)",
     )
     parser.add_argument(
         "--oscal",
         required=True,
         type=Path,
-        help="Path to input OSCAL JSON file (catalog, profile, component-definition, or assessment-results)",
+        help="Path to an OSCAL JSON file (catalog, profile, system-security-plan, or assessment-results)",
     )
     parser.add_argument(
         "--source-pdf",
-        required=True,
-        help="Source PDF filename recorded in output metadata",
+        default=None,
+        help="Source PDF name (defaults to <stem>.pdf)",
     )
     parser.add_argument(
         "--effective-date",
@@ -36,51 +47,59 @@ def parse_args() -> argparse.Namespace:
         help="Effective date in YYYY-MM-DD format",
     )
     parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("policies/gta/json"),
+        help="Destination directory for generated .json files",
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=None,
-        help="Output policy JSON path for Rego (default: policies/gta/json/<POLICY_ID>.json)",
+        help="Exact output .json path when using --input (overrides --output-dir)",
     )
     return parser.parse_args()
 
 
+def normalize_policy_id(raw_id: str) -> str:
+    cleaned = re.sub(r"[^A-Z0-9_-]+", "-", raw_id.upper()).strip("-")
+    return cleaned or "POLICY"
+
+
 def extract_oscal_context(oscal_data: dict) -> dict:
-    """Extract metadata and referenced control IDs from an OSCAL JSON document."""
-    root_key = next(iter(oscal_data.keys()), "")
+    """Extract metadata and relevant IDs across OSCAL catalog, profile, SSP, and assessment-results."""
+    root_key = next(iter(oscal_data.keys()), "") if isinstance(oscal_data, dict) else ""
     doc = oscal_data.get(root_key, {}) if isinstance(oscal_data, dict) else {}
     metadata = doc.get("metadata", {}) if isinstance(doc, dict) else {}
 
-    control_ids: list[str] = []
+    target_keys = {"id", "control-id", "finding-id", "observation-id", "risk-id"}
+    collected_ids: list[str] = []
 
     def walk(node: object) -> None:
         if isinstance(node, dict):
             for key, val in node.items():
-                if key in {"id", "control-id"} and isinstance(val, str) and val.strip():
-                    control_ids.append(val.strip())
+                if key in target_keys and isinstance(val, str) and val.strip():
+                    collected_ids.append(val.strip())
                 else:
                     walk(val)
         elif isinstance(node, list):
             for item in node:
                 walk(item)
 
-    # Walk everything except metadata so metadata UUIDs aren't mistaken for control IDs
     body = {k: v for k, v in doc.items() if k != "metadata"} if isinstance(doc, dict) else {}
     walk(body)
-
-    # Deduplicate while preserving order
-    unique_ids = list(dict.fromkeys(control_ids))
 
     return {
         "oscal_model": root_key or "unknown",
         "oscal_title": metadata.get("title", ""),
         "oscal_version": metadata.get("oscal-version", ""),
-        "oscal_control_ids": unique_ids,
+        "oscal_referenced_ids": list(dict.fromkeys(collected_ids)),
     }
 
 
-def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) -> list[dict]:
+def extract_controls(text: str, policy_id: str, oscal_ids: list[str]) -> list[dict]:
     """Extract deterministic, testable controls from .md text and map across frameworks."""
-    prefix = re.sub(r"[^A-Z0-9_-]+", "-", policy_id.upper()).strip("-") or "POLICY"
+    prefix = normalize_policy_id(policy_id)
     controls: list[dict] = []
     seen_ids: set[str] = set()
 
@@ -89,7 +108,6 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
             seen_ids.add(ctrl["control_id"])
             controls.append(ctrl)
 
-    # 1. PII / PHI / regulated data prohibition without approval
     if re.search(r"\b(pii|phi|regulated data)\b", text, re.IGNORECASE) and re.search(
         r"\b(prohibit|shall not|must not|restrict|approval)\b", text, re.IGNORECASE
     ):
@@ -98,7 +116,7 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
                 "control_id": f"{prefix}-CTRL-01",
                 "testable": True,
                 "modality": "prohibitive",
-                "oscal_refs": oscal_control_ids,
+                "oscal_refs": oscal_ids,
                 "assertion": {
                     "field": "pii_phi_regulated_data_prohibited_without_approval",
                     "operator": "equals",
@@ -115,7 +133,6 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
             }
         )
 
-    # 2. Incident reporting SLA window (in hours)
     incident_match = re.search(
         r"(?:significant incidents|incident|report)[^\n.]{0,140}?(\d+)\s*hours?",
         text,
@@ -128,7 +145,7 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
                 "control_id": f"{prefix}-CTRL-02",
                 "testable": True,
                 "modality": "mandatory",
-                "oscal_refs": oscal_control_ids,
+                "oscal_refs": oscal_ids,
                 "assertion": {
                     "field": "incident_reporting_window_hours",
                     "operator": "less_than_or_equal",
@@ -146,7 +163,6 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
             }
         )
 
-    # 3. Human review / oversight / validation requirement
     if re.search(
         r"\b(human review|human oversight|human-in-the-loop|reviewed and validated)\b",
         text,
@@ -157,7 +173,7 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
                 "control_id": f"{prefix}-CTRL-03",
                 "testable": True,
                 "modality": "mandatory",
-                "oscal_refs": oscal_control_ids,
+                "oscal_refs": oscal_ids,
                 "assertion": {
                     "field": "human_review_and_validation_required",
                     "operator": "equals",
@@ -174,7 +190,6 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
             }
         )
 
-    # 4. State-issued credentials / prohibition on unauthorized personal email
     if re.search(r"\bstate-issued credentials\b", text, re.IGNORECASE) and re.search(
         r"\bpersonal email addresses\b", text, re.IGNORECASE
     ):
@@ -183,7 +198,7 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
                 "control_id": f"{prefix}-CTRL-04",
                 "testable": True,
                 "modality": "prohibitive",
-                "oscal_refs": oscal_control_ids,
+                "oscal_refs": oscal_ids,
                 "assertion": {
                     "field": "personal_email_prohibited_for_official_use",
                     "operator": "equals",
@@ -200,14 +215,13 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
             }
         )
 
-    # 5. Annual audit cadence
     if re.search(r"\bannual audits?\b", text, re.IGNORECASE):
         add_control(
             {
                 "control_id": f"{prefix}-CTRL-05",
                 "testable": True,
                 "modality": "mandatory",
-                "oscal_refs": oscal_control_ids,
+                "oscal_refs": oscal_ids,
                 "assertion": {
                     "field": "audit_frequency_days",
                     "operator": "less_than_or_equal",
@@ -228,32 +242,61 @@ def extract_controls(text: str, policy_id: str, oscal_control_ids: list[str]) ->
     return controls
 
 
+def discover_md_files(md_dir: Path, recursive: bool) -> list[Path]:
+    if not md_dir.is_dir():
+        raise FileNotFoundError(f"Markdown directory not found: {md_dir}")
+    pattern = "**/*.md" if recursive else "*.md"
+    return sorted(p for p in md_dir.glob(pattern) if p.is_file())
+
+
 def main() -> None:
     args = parse_args()
-    prefix = re.sub(r"[^A-Z0-9_-]+", "-", args.policy_id.upper()).strip("-") or "POLICY"
-    output_path = args.output or Path(f"policies/gta/json/{prefix}.json")
 
-    md_text = args.input.read_text(encoding="utf-8")
+    if bool(args.md_dir) == bool(args.input):
+        raise ValueError("Provide either --md-dir or --input, not both.")
+
     oscal_data = json.loads(args.oscal.read_text(encoding="utf-8"))
     oscal_ctx = extract_oscal_context(oscal_data)
 
-    controls = extract_controls(md_text, args.policy_id, oscal_ctx["oscal_control_ids"])
-    if not controls:
-        raise ValueError(f"No testable controls matched in {args.input}")
+    md_files = (
+        discover_md_files(args.md_dir, args.recursive)
+        if args.md_dir
+        else [args.input]
+    )
+    if not md_files:
+        raise ValueError(f"No .md files found in {args.md_dir}")
 
-    payload = {
-        "policy_id": prefix,
-        "source_document": args.source_pdf,
-        "source_markdown": str(args.input).replace("\\", "/"),
-        "source_oscal": str(args.oscal).replace("\\", "/"),
-        "effective_date": args.effective_date,
-        "oscal_context": oscal_ctx,
-        "controls": controls,
-    }
+    if not args.output:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
-    print(f"Compiled {len(controls)} controls from {args.input} + {args.oscal} -> {output_path}")
+    for idx, md_path in enumerate(md_files, start=1):
+        if not md_path.is_file():
+            raise FileNotFoundError(f"Markdown file not found: {md_path}")
+
+        policy_id = normalize_policy_id(
+            args.policy_id if (args.input and args.policy_id) else md_path.stem
+        )
+        source_pdf = args.source_pdf or f"{md_path.stem}.pdf"
+        out_file = args.output if args.input and args.output else (args.output_dir / f"{policy_id}.json")
+
+        md_text = md_path.read_text(encoding="utf-8")
+        controls = extract_controls(md_text, policy_id, oscal_ctx["oscal_referenced_ids"])
+        if not controls:
+            raise ValueError(f"No testable controls matched in {md_path}")
+
+        payload = {
+            "policy_id": policy_id,
+            "source_document": source_pdf,
+            "source_markdown": str(md_path).replace("\\", "/"),
+            "source_oscal": str(args.oscal).replace("\\", "/"),
+            "effective_date": args.effective_date,
+            "oscal_context": oscal_ctx,
+            "controls": controls,
+        }
+
+        out_file.parent.mkdir(parents=True, exist_ok=True)
+        out_file.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print(f"[{idx}/{len(md_files)}] {md_path} + {args.oscal} -> {out_file} ({len(controls)} controls)")
 
 
 if __name__ == "__main__":
