@@ -7,7 +7,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -149,6 +149,10 @@ def slugify(value: str) -> str:
     return cleaned or "artifact"
 
 
+def make_run_stamp() -> str:
+    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+
+
 def parse_frontmatter_and_body(raw_text: str, source_file: Path) -> tuple[dict[str, str], str]:
     text = raw_text.lstrip("\ufeff")
     metadata: dict[str, str] = {}
@@ -259,7 +263,6 @@ def extract_policy_statements(body: str) -> list[tuple[str, bool]]:
             continue
         if in_code_block or not stripped:
             continue
-        # Skip headings, horizontal rules, markdown tables, and pure metadata/key-value lines
         if stripped.startswith("#") or re.fullmatch(r"[-*_]{3,}", stripped) or stripped.startswith("|"):
             continue
         if re.match(r"^[A-Za-z][A-Za-z0-9 _-]{1,25}:\s+\S+$", stripped) and not stripped.startswith(
@@ -456,6 +459,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=Path("policies/gta/json"),
         help="Output directory for compiled JSON files (default: policies/gta/json)",
     )
+    parser.add_argument(
+        "--no-timestamp",
+        action="store_true",
+        help="Omit UTC timestamp suffix from output filenames",
+    )
     return parser.parse_args(argv)
 
 
@@ -481,6 +489,8 @@ def main(argv: list[str] | None = None) -> int:
         parsed_oscal.append((oscal_path, oscal_data, oscal_model, oscal_context, oscal_refs))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    run_stamp = None if args.no_timestamp else make_run_stamp()
+    suffix_stamp = f"_{run_stamp}" if run_stamp else ""
     written_count = 0
 
     for md_path in md_files:
@@ -489,8 +499,8 @@ def main(argv: list[str] | None = None) -> int:
 
         for oscal_path, oscal_data, oscal_model, oscal_context, oscal_refs in parsed_oscal:
             oscal_slug = slugify(oscal_path.stem)
-            testable_file = args.output_dir / f"{policy_id}__{oscal_slug}.json"
-            nt_file = args.output_dir / f"{policy_id}__{oscal_slug}_NT.json"
+            testable_file = args.output_dir / f"{policy_id}__{oscal_slug}{suffix_stamp}.json"
+            nt_file = args.output_dir / f"{policy_id}__{oscal_slug}{suffix_stamp}_NT.json"
 
             testable_payload, nt_payload = compile_pair(
                 md_path=md_path,
