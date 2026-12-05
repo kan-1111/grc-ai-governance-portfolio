@@ -1,31 +1,37 @@
 name: GTA Policy-as-Code Checks
 
 on:
-  pull_request:
-    branches: [ main ]
   push:
+    branches: [ main ]
+  pull_request:
     branches: [ main ]
 
 jobs:
   gta-policy-checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Set up Conftest
-        uses: instrumenta/conftest-action@v1
-
-      - name: Validate GTA index and policy JSON syntax
+      - name: Compile policy JSON from Markdown and OSCAL
         run: |
-          python -m json.tool policies/gta/index.json > /dev/null
-          for f in policies/gta/json/*.json; do
-            python -m json.tool "$f" > /dev/null
-          done
+          python scripts/generate_mapped_controls.py \
+            --md-dir policies/gta/md \
+            --oscal-dir oscal \
+            --effective-date 2025-07-01 \
+            --output-dir policies/gta/json
 
-      - name: Run Rego policy-as-code checks
-        run: conftest test policies/gta/json -p rego/gta_suite_check.rego --namespace gta.suite
+      - name: Install Conftest
+        run: |
+          CONFTEST_VERSION="0.56.0"
+          curl -sSL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar -xz -C /usr/local/bin conftest
+          conftest --version
+
+      - name: Run Conftest policy checks
+        run: |
+          conftest test policies/gta/json -p rego/testable_controls_check.rego --namespace testable.controls
