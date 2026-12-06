@@ -68,7 +68,7 @@ def main() -> None:
         print(f"Error: Rego file not found: {args.rego}", file=sys.stderr)
         sys.exit(1)
 
-    data = json.loads(args.registry.read_text(encoding="utf-8"))
+    data = json.loads(args.registry.read_text(encoding="utf-8-sig"))
     systems = data.get("systems", [])
     findings_by_id = run_conftest(args.registry, args.rego, args.namespace)
 
