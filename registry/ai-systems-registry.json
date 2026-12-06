@@ -1,0 +1,130 @@
+{
+  "registry_id": "GTA-AI-INVENTORY-2026",
+  "title": "Statewide AI & GenAI System Inventory (STARR Aligned)",
+  "updated_at": "2026-12-05",
+  "systems": [
+    {
+      "system_id": "UC-SUP-001",
+      "system_name": "Citizen & Agency Support Assistant",
+      "agency": "Sample State Agency",
+      "lifecycle_stage": "pilot",
+      "risk_tier": "moderate",
+      "vendor": "Approved Vendor A",
+      "model_id": "nova-pro-v1",
+      "approved_model_version": true,
+      "pre_procurement_gta_review": {
+        "completed": true,
+        "reference_id": "GTA-REV-2025-014",
+        "policy_ref": "PS-23-001-NT-016"
+      },
+      "starr_reported": true,
+      "starr_policy_ref": "SS-25-001-CTL-044",
+      "data_classification": {
+        "classification_level": "internal-non-pii",
+        "processes_sensitive_or_pii": false,
+        "explicit_gta_sensitive_approval": false,
+        "gcdpa_aligned": true
+      },
+      "human_oversight": {
+        "hitl_required": true,
+        "hitl_configured": true,
+        "oversight_owner": "Agency Digital Services Lead",
+        "control_ref": "AI-HITL-01"
+      },
+      "transparency_and_labeling": {
+        "ai_output_labeled": true,
+        "hallucination_review_active": true,
+        "policy_ref": "GS-25-001-CTL-030"
+      },
+      "audit_and_eval": {
+        "logging_enabled": true,
+        "evaluation_completed": true,
+        "oscal_ssp_ref": "oscal/ssp/uc-sup-001-ssp.json",
+        "control_refs": ["AI-AC-01", "AI-HITL-01", "AI-LOG-01", "AI-EVAL-01"]
+      },
+      "nist_ai_rmf_functions": ["GOVERN", "MAP", "MEASURE", "MANAGE"]
+    },
+    {
+      "system_id": "UC-FIN-002",
+      "system_name": "Unvetted Draft Workflow Copilot",
+      "agency": "Sample State Agency",
+      "lifecycle_stage": "production",
+      "risk_tier": "high",
+      "vendor": "External Vendor B",
+      "model_id": "experimental-llm-v0.9",
+      "approved_model_version": false,
+      "pre_procurement_gta_review": {
+        "completed": false,
+        "reference_id": null,
+        "policy_ref": "PS-23-001-NT-016"
+      },
+      "starr_reported": false,
+      "starr_policy_ref": "SS-25-001-CTL-044",
+      "data_classification": {
+        "classification_level": "confidential-pii",
+        "processes_sensitive_or_pii": true,
+        "explicit_gta_sensitive_approval": false,
+        "gcdpa_aligned": false
+      },
+      "human_oversight": {
+        "hitl_required": true,
+        "hitl_configured": false,
+        "oversight_owner": null,
+        "control_ref": "AI-HITL-01"
+      },
+      "transparency_and_labeling": {
+        "ai_output_labeled": false,
+        "hallucination_review_active": false,
+        "policy_ref": "GS-25-001-CTL-030"
+      },
+      "audit_and_eval": {
+        "logging_enabled": false,
+        "evaluation_completed": false,
+        "oscal_ssp_ref": null,
+        "control_refs": ["AI-AC-01", "AI-LOG-01", "AI-EVAL-01"]
+      },
+      "nist_ai_rmf_functions": ["MAP", "MEASURE"]
+    },
+    {
+      "system_id": "UC-BEN-003",
+      "system_name": "Eligibility Document Triage Classifier",
+      "agency": "Sample Health & Human Services Division",
+      "lifecycle_stage": "development",
+      "risk_tier": "high",
+      "vendor": "Approved Vendor C",
+      "model_id": "doc-triage-v2.1",
+      "approved_model_version": true,
+      "pre_procurement_gta_review": {
+        "completed": true,
+        "reference_id": "GTA-REV-2026-008",
+        "policy_ref": "PS-23-001-NT-016"
+      },
+      "starr_reported": true,
+      "starr_policy_ref": "SS-25-001-CTL-044",
+      "data_classification": {
+        "classification_level": "restricted-pii",
+        "processes_sensitive_or_pii": true,
+        "explicit_gta_sensitive_approval": true,
+        "gcdpa_aligned": true
+      },
+      "human_oversight": {
+        "hitl_required": true,
+        "hitl_configured": true,
+        "oversight_owner": "Case Review Supervisor",
+        "control_ref": "AI-HITL-01"
+      },
+      "transparency_and_labeling": {
+        "ai_output_labeled": true,
+        "hallucination_review_active": true,
+        "policy_ref": "GS-25-001-CTL-030"
+      },
+      "audit_and_eval": {
+        "logging_enabled": true,
+        "evaluation_completed": false,
+        "oscal_ssp_ref": "oscal/ssp/uc-ben-003-ssp.json",
+        "control_refs": ["AI-AC-01", "AI-HITL-01", "AI-LOG-01", "AI-EVAL-01"]
+      },
+      "nist_ai_rmf_functions": ["GOVERN", "MAP", "MEASURE", "MANAGE"]
+    }
+  ]
+}
