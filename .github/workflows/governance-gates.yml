@@ -1,0 +1,34 @@
+name: AI Governance Policy-as-Code Gates
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  evaluate-governance-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Conftest
+        run: |
+          CONFTEST_VERSION="0.56.0"
+          curl -sSL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" -o conftest.tar.gz
+          tar xzf conftest.tar.gz
+          sudo mv conftest /usr/local/bin/
+          rm conftest.tar.gz
+          conftest --version
+
+      - name: Run All AI Governance Gates
+        run: python scripts/run_all_governance_gates.py
+
+      - name: Publish Executive Governance Summary to Job Summary
+        run: cat reports/executive-governance-summary.md >> $GITHUB_STEP_SUMMARY
