@@ -1,0 +1,28 @@
++-------------------------------------------------------------------------+
+| 1. Compiled Policy Artifacts                                            |
+|    policies/gta/json/*__<stamp>.json (excluding *_NT.json)              |
+|    Fields: control_id, testable, domain, effective_date, statement,     |
+|            framework & clause mappings                                  |
++------------------------------------+------------------------------------+
+                                     |
+               +---------------------+---------------------+
+               |                                           |
+               v                                           v
++------------------------------+            +------------------------------+
+| 2. Policy Engine (Conftest)  |            | 3. JSON Control Reader       |
+|    rego/testable_controls_   |            |    scripts/report_testable_  |
+|    check.rego                |            |    controls.py               |
+|    ns: testable.controls     |            |    - Filters testable controls|
+|    Outputs: failures/warnings|            |    - Formats statement,      |
+|             JSON             |            |      framework & clauses     |
++--------------+---------------+            +--------------+---------------+
+               |                                           |
+               +---------------------+---------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+| 4. Audit & Reporting Layer                                              |
+|    - Correlates Conftest violations/warnings -> PASS / FAIL per control |
+|    - Emits Markdown audit table to stdout and/or reports/*.md           |
+|    - Optional --fail-on-violation exit code for CI / shell checks       |
++-------------------------------------------------------------------------+
