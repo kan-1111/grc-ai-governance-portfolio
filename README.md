@@ -28,5 +28,24 @@ Artifacts demonstrating AI Governance and auditing (AIMS) aligned with NIST AI R
 *   `findings-and-actions.md`: AI-specific findings (e.g., Prompt Injection, Shadow AI).
 *   `board-summary.md`: Executive reporting on AI risk and strategic recommendations.
 
+*   # Enterprise AI Governance & Policy-as-Code Portfolio
+
+An executable Governance, Risk, and Compliance (GRC) engineering portfolio mapping **Georgia Technology Authority (GTA)** enterprise AI standards (`PS-23-001`, `PS-25-001`, `SS-25-001`, `GS-25-001`, `GS-23-001`, `PS-08-005`), **NIST AI RMF**, and **ISO/IEC 42001** into automated **Conftest / Rego v1** policy gates and **OSCAL** control artifacts.
+
+## Portfolio Architecture
+
+| Module | Purpose | Dataset | Rego Policy | Compliance Report |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Enterprise AI Review Board Gate** | Pre-pilot and pre-production intake approvals across Sponsor, InfoSec, Privacy (GCDPA), Procurement, and GTA/OIS Review Board | `governance/ai-intake-requests.json` | `rego/ai_review_gate.rego` | [`reports/ai-review-gate-report.md`](reports/ai-review-gate-report.md) |
+| **2. Algorithmic Ethics, Bias & AIA Engine** | Enforces four-fifths fairness ratios (`>= 0.80`), Algorithmic Impact Assessments, explainability, and citizen recourse | `governance/ai-bias-assessments.json` | `rego/ai_ethics_bias_check.rego` | [`reports/ai-ethics-bias-report.md`](reports/ai-ethics-bias-report.md) |
+| **3. Statewide AI Inventory & STARR Catalog** | Tracks agency AI lifecycle stages, STARR reporting (`SS-25-001-CTL-044`), approved models, PII controls, and HITL | `registry/ai-systems-registry.json` | `rego/ai_registry_check.rego` | [`reports/ai-registry-report.md`](reports/ai-registry-report.md) |
+| **4. Continuous Audit & CAPA Trail** | Tracks ISO/IEC 42001 nonconformities, root-cause documentation, remediation SLAs, and independent closure verification | `governance/ai-capa-audit-trail.json` | `rego/ai_capa_audit_check.rego` | [`reports/ai-capa-audit-report.md`](reports/ai-capa-audit-report.md) |
+
+## Quick Start (PowerShell)
+
+```powershell
+# Run all four Conftest policy gates and generate the executive summary
+python scripts\run_all_governance_gates.py
+
 ## Disclaimer
 All data in this repository is fictionalized and created for portfolio purposes. No client, employer, or confidential institutional data is included.
