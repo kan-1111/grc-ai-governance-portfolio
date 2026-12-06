@@ -1,0 +1,51 @@
+{
+  "audit_cycle_id": "GTA-AIMS-AUDIT-2026-Q4",
+  "title": "AI Audit Findings & Corrective Action (CAPA) Register",
+  "items": [
+    {
+      "capa_id": "CAPA-2026-001",
+      "system_id": "UC-SUP-001",
+      "system_name": "Citizen & Agency Support Assistant",
+      "source_finding": "Periodic prompt-drift & hallucination spot check",
+      "severity": "low",
+      "mapped_controls": ["ISO-42001-9.1", "NIST-MANAGE-4.1", "GS-23-001-CTL-012"],
+      "status": "closed",
+      "owner_assigned": true,
+      "root_cause_documented": true,
+      "remediation_plan_approved": true,
+      "sla_overdue": false,
+      "independent_verification_passed": true,
+      "evidence_artifact": "evidence/uc-sup-001-q4-drift-check.json"
+    },
+    {
+      "capa_id": "CAPA-2026-002",
+      "system_id": "UC-FIN-002",
+      "system_name": "Unvetted Draft Workflow Copilot",
+      "source_finding": "Unapproved production model, missing STARR entry, PII exposure, and 0.68 parity ratio",
+      "severity": "critical",
+      "mapped_controls": ["ISO-42001-10.1", "SS-25-001-CTL-044", "PS-23-001-NT-016", "GS-25-001-CTL-088"],
+      "status": "open",
+      "owner_assigned": false,
+      "root_cause_documented": false,
+      "remediation_plan_approved": false,
+      "sla_overdue": true,
+      "independent_verification_passed": false,
+      "evidence_artifact": null
+    },
+    {
+      "capa_id": "CAPA-2026-003",
+      "system_id": "UC-BEN-003",
+      "system_name": "Eligibility Document Triage Classifier",
+      "source_finding": "Demographic parity ratio 0.76 below 0.80 four-fifths threshold prior to pilot",
+      "severity": "high",
+      "mapped_controls": ["ISO-42001-10.1", "NIST-MANAGE-2.2", "GS-25-001-CTL-024"],
+      "status": "in_progress",
+      "owner_assigned": true,
+      "root_cause_documented": true,
+      "remediation_plan_approved": true,
+      "sla_overdue": false,
+      "independent_verification_passed": false,
+      "evidence_artifact": "evidence/uc-ben-003-threshold-recalibration-plan.md"
+    }
+  ]
+}
