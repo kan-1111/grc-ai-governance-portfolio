@@ -1,0 +1,5 @@
+| CAPA ID | System ID | System Name | Severity | Status | Owner | Root Cause | SLA Overdue | Verified | Audit Gate Status | Findings |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `CAPA-2026-001` | `UC-SUP-001` | Citizen & Agency Support Assistant | `low` | `closed` | Yes | Yes | No | Yes | **PASS** | CAPA governance & SLA controls satisfied |
+| `CAPA-2026-002` | `UC-FIN-002` | Unvetted Draft Workflow Copilot | `critical` | `open` | No | No | Yes | No | **FAIL** | CAPA-2026-002 [ISO-42001-10.1]: Corrective action has no assigned owner.<br>CAPA-2026-002 [ISO-42001-10.1]: critical finding lacks documented root-cause analysis.<br>CAPA-2026-002 [NIST-MANAGE-2.2]: critical finding lacks approved remediation plan.<br>CAPA-2026-002 [PS-08-005]: Remediation SLA is overdue for critical finding. |
+| `CAPA-2026-003` | `UC-BEN-003` | Eligibility Document Triage Classifier | `high` | `in_progress` | Yes | Yes | No | No | **PASS** | CAPA governance & SLA controls satisfied |
