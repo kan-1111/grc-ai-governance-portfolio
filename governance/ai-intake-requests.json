@@ -1,0 +1,67 @@
+{
+  "gate_id": "GTA-AI-REVIEW-GATE-2026",
+  "title": "Enterprise AI Intake & Review Board Gate Queue",
+  "target_stage": "pilot",
+  "submissions": [
+    {
+      "intake_id": "REQ-2026-101",
+      "system_id": "UC-SUP-001",
+      "system_name": "Citizen & Agency Support Assistant",
+      "agency": "Sample State Agency",
+      "requested_stage": "pilot",
+      "risk_tier": "moderate",
+      "processes_sensitive_or_pii": false,
+      "pre_procurement_gta_review_completed": true,
+      "starr_entry_exists": true,
+      "approved_model_version": true,
+      "evaluation_completed": true,
+      "approvals": {
+        "agency_executive_sponsor": true,
+        "agency_information_security": true,
+        "privacy_gcdpa_reviewer": true,
+        "procurement_contract_owner": true,
+        "gta_ois_review_board": true
+      }
+    },
+    {
+      "intake_id": "REQ-2026-102",
+      "system_id": "UC-FIN-002",
+      "system_name": "Unvetted Draft Workflow Copilot",
+      "agency": "Sample State Agency",
+      "requested_stage": "production",
+      "risk_tier": "high",
+      "processes_sensitive_or_pii": true,
+      "pre_procurement_gta_review_completed": false,
+      "starr_entry_exists": false,
+      "approved_model_version": false,
+      "evaluation_completed": false,
+      "approvals": {
+        "agency_executive_sponsor": true,
+        "agency_information_security": false,
+        "privacy_gcdpa_reviewer": false,
+        "procurement_contract_owner": false,
+        "gta_ois_review_board": false
+      }
+    },
+    {
+      "intake_id": "REQ-2026-103",
+      "system_id": "UC-BEN-003",
+      "system_name": "Eligibility Document Triage Classifier",
+      "agency": "Sample Health & Human Services Division",
+      "requested_stage": "pilot",
+      "risk_tier": "high",
+      "processes_sensitive_or_pii": true,
+      "pre_procurement_gta_review_completed": true,
+      "starr_entry_exists": true,
+      "approved_model_version": true,
+      "evaluation_completed": false,
+      "approvals": {
+        "agency_executive_sponsor": true,
+        "agency_information_security": true,
+        "privacy_gcdpa_reviewer": true,
+        "procurement_contract_owner": true,
+        "gta_ois_review_board": false
+      }
+    }
+  ]
+}
