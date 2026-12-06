@@ -1,1 +1,67 @@
-
+{
+  "assessment_suite_id": "GTA-ETHICS-BIAS-2026",
+  "title": "Algorithmic Ethics, Bias & Impact Assessment Registry",
+  "fairness_threshold": 0.80,
+  "assessments": [
+    {
+      "assessment_id": "AIA-2026-001",
+      "system_id": "UC-SUP-001",
+      "system_name": "Citizen & Agency Support Assistant",
+      "risk_tier": "moderate",
+      "impacts_citizen_rights_or_benefits": false,
+      "algorithmic_impact_assessment_completed": true,
+      "fairness_metrics": {
+        "demographic_parity_ratio": 0.94,
+        "equal_opportunity_ratio": 0.92,
+        "dataset_representativeness_verified": true
+      },
+      "transparency_and_recourse": {
+        "explainability_method": "Source citation and grounded retrieval trace",
+        "explainability_documented": true,
+        "human_appeal_or_override_available": true,
+        "citizen_notice_provided": true
+      },
+      "ethics_signoff_completed": true
+    },
+    {
+      "assessment_id": "AIA-2026-002",
+      "system_id": "UC-FIN-002",
+      "system_name": "Unvetted Draft Workflow Copilot",
+      "risk_tier": "high",
+      "impacts_citizen_rights_or_benefits": true,
+      "algorithmic_impact_assessment_completed": false,
+      "fairness_metrics": {
+        "demographic_parity_ratio": 0.68,
+        "equal_opportunity_ratio": 0.64,
+        "dataset_representativeness_verified": false
+      },
+      "transparency_and_recourse": {
+        "explainability_method": null,
+        "explainability_documented": false,
+        "human_appeal_or_override_available": false,
+        "citizen_notice_provided": false
+      },
+      "ethics_signoff_completed": false
+    },
+    {
+      "assessment_id": "AIA-2026-003",
+      "system_id": "UC-BEN-003",
+      "system_name": "Eligibility Document Triage Classifier",
+      "risk_tier": "high",
+      "impacts_citizen_rights_or_benefits": true,
+      "algorithmic_impact_assessment_completed": true,
+      "fairness_metrics": {
+        "demographic_parity_ratio": 0.76,
+        "equal_opportunity_ratio": 0.85,
+        "dataset_representativeness_verified": true
+      },
+      "transparency_and_recourse": {
+        "explainability_method": "SHAP feature attribution + caseworker review queue",
+        "explainability_documented": true,
+        "human_appeal_or_override_available": true,
+        "citizen_notice_provided": true
+      },
+      "ethics_signoff_completed": false
+    }
+  ]
+}
